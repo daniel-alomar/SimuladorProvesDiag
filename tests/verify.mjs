@@ -9,7 +9,7 @@ new vm.Script(script); // Validate syntax of the entire application, not only th
 const context = vm.createContext({});
 vm.runInContext(script.slice(0, script.indexOf('    /* Safe storage helpers */')), context);
 vm.runInContext(script.slice(script.indexOf('    const I18N ='), script.indexOf('    function initAuthorship()')), context);
-const api = vm.runInContext('({ buildPrPoints, computeAuprc, scorePdf, scoreFromLatent, latentFromScore, normalCdf, normalSf, normalPdf, computeMetrics, ratesAt, buildRocPoints, optimizeYouden, densityDomain, PRESETS, QUIZ_BANK, I18N, HANDBOOK })', context);
+const api = vm.runInContext('({ sequenceRisks, buildPrPoints, computeAuprc, scorePdf, scoreFromLatent, latentFromScore, normalCdf, normalSf, normalPdf, computeMetrics, ratesAt, buildRocPoints, optimizeYouden, densityDomain, PRESETS, QUIZ_BANK, I18N, HANDBOOK })', context);
 const near = (actual, expected, tolerance = 1e-7) => assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected} (tolerance ${tolerance})`);
 const evaluate = (s, direction = s.dir) => api.computeMetrics(s.cutoff, s.meanH, s.stdH, s.meanD, s.stdD, direction, s.prev);
 const model = s => ({ ...s, direction: s.dir });
@@ -176,6 +176,35 @@ test('Logit-normal scores are bounded, invertible, normalized and preserve tail 
     near(total,1,1e-8);near(above,api.normalSf(50,mean,sd),2e-7);
   }
   assert.equal(api.scorePdf(0,30,12),0);assert.equal(api.scorePdf(1,30,12),0);
+});
+
+test('Two 95% tests at 1% prevalence: all four paths and identical repeats', () => {
+  const test = {sens:.95, spec:.95, fpr:.05, fnr:.05};
+  const paths = api.sequenceRisks(.01,test,test);
+  [361/460,.01,.01,1/35740].forEach((value,i) => near(paths[i],value,1e-14));
+  const identical = api.sequenceRisks(.01,test,null,true);
+  near(identical[0],95/590);
+  near(identical[3],5/9410);
+  assert.equal(identical[1],null);
+  assert.equal(identical[2],null);
+});
+test('Second test uses the correct conditional branch and handles impossible outcomes', () => {
+  const first = {sens:.8,spec:.9,fnr:.2,fpr:.1};
+  const second = {sens:.75,spec:.6,fnr:.25,fpr:.4};
+  const results = api.sequenceRisks(.2,first,second);
+  // 200 cases, 800 controls. First +: 160 and 80. First −: 40 and 720.
+  [120/152,40/88,30/318,10/442].forEach((value,i) => near(results[i],value,1e-14));
+  const alwaysNegative = {sens:0,spec:1,fpr:0,fnr:1};
+  const impossible = api.sequenceRisks(.2,first,alwaysNegative);
+  assert.equal(impossible[0],null);
+  assert.equal(impossible[2],null);
+  near(impossible[1],160/240);
+  near(impossible[3],40/760);
+  const noFirstPositive = api.sequenceRisks(.2,alwaysNegative,second);
+  assert.equal(noFirstPositive[0],null);
+  assert.equal(noFirstPositive[1],null);
+  const tiny = api.sequenceRisks(.5,{...first,sens:1,fpr:1e-25}, {sens:0,fpr:1,fnr:1,spec:0});
+  assert.equal(tiny[0],0);
 });
 
 console.log(`\n${passed} regression groups passed.`);

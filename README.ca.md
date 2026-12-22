@@ -12,7 +12,7 @@ Tria un escenari, anticipa què passarà i modifica una variable cada vegada. Co
 
 ## Què hi trobaràs
 
-- **Simulador interactiu:** distribucions i llindar ajustables, sensibilitat i especificitat, matriu de confusió, valors predictius, raons de versemblança, ROC i precision–recall amb les àrees corresponents. El resum de la matriu es pot mantenir visible mentre ajustes el model.
+- **Simulador interactiu:** distribucions i llindar ajustables, sensibilitat i especificitat, matriu de confusió, valors predictius, càlcul del risc després de dues proves, raons de versemblança, ROC i precision–recall amb les àrees corresponents. El resum de la matriu es pot mantenir visible mentre ajustes el model.
 - **Fonaments teòrics i guia clínica:** explicacions, fórmules, exemples, guia dels escenaris, glossari i referències. Desenvolupa la interpretació dels resultats i els límits del model.
 - **Casos i autoavaluació:** vint reptes amb explicació de les respostes i càrrega d’exemples al simulador.
 

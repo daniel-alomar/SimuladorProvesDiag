@@ -12,7 +12,7 @@ Elige un escenario, anticipa qué ocurrirá y modifica una variable cada vez. Co
 
 ## Qué encontrarás
 
-- **Simulador interactivo:** distribuciones y umbral ajustables, sensibilidad y especificidad, matriz de confusión, valores predictivos, razones de verosimilitud, ROC y precision–recall con sus áreas. El resumen de la matriz puede permanecer visible mientras ajustas el modelo.
+- **Simulador interactivo:** distribuciones y umbral ajustables, sensibilidad y especificidad, matriz de confusión, valores predictivos, cálculo del riesgo tras dos pruebas, razones de verosimilitud, ROC y precision–recall con sus áreas. El resumen de la matriz puede permanecer visible mientras ajustas el modelo.
 - **Fundamentos teóricos y guía clínica:** explicaciones, fórmulas, ejemplos, guía de escenarios, glosario y referencias. Desarrolla la interpretación y los límites del modelo.
 - **Casos y autoevaluación:** veinte retos con explicación de las respuestas y carga de ejemplos en el simulador.
 

@@ -140,3 +140,15 @@ Els tres README descriuen el producte actual amb la mateixa estructura: inici, c
 Els detalls de les incorporacions es conserven a les entrades anteriors d’aquest historial: integració AUPRC amb Simpson en 4.096 intervals sobre ±10 desviacions dels casos, reutilització del resultat quan només varia el llindar, exemple AUPRC 0,5483 → 0,9118 en canviar la prevalença de l’1% al 20%, i comprovacions numèriques i d’interacció. El manual de l’aplicació continua contenint les explicacions i fórmules detallades.
 
 Criteri editorial: cada evolució s’ha d’integrar en el seu context i amb un pes proporcional al conjunt. El README presenta l’eina; CANVIS.md recull les novetats i les verificacions. No s’afegeixen apèndixs de novetats després de la llicència.
+
+## Proves successives i revisió del simulador
+
+El panell d’interpretació permet comparar les quatre combinacions de resultats de dues proves. La segona admet sensibilitat i especificitat pròpies o les de la primera, amb independència condicionada a l’estat de malaltia. L’opció de repetició idèntica mostra el cas límit de dependència completa. El model no estima dependències parcials. Les corbes i els recomptes continuen descrivint la primera prova.
+
+El capítol de Bayes permet carregar l’exemple de l’1% amb dues proves de sensibilitat i especificitat del 95%. El càlcul conserva les probabilitats conjuntes abans de l’arrodoniment i distingeix resultats impossibles de probabilitats nul·les.
+
+S’han alineat les àrees amb els gràfics ROC i PR, millorat el mostreig de les densitats de puntuacions prop de 0 i 1 i precisat les etiquetes accessibles dels controls. En obrir un repte, la vista es desplaça al llindar.
+
+Verificació amb 23 grups de proves numèriques i de coherència, 24 grups d’interacció en DOM simulat i comprovació del flux de dues proves en Chromium en tres idiomes. Revisió visual a 320, 390, 1.100 i 1.440 píxels d’amplada.
+
+La comprovació en Firefox 162.0.2 ha cobert el càlcul de les quatre combinacions, la repetició idèntica, la validació d’entrades, el canvi d’idioma, la càrrega d’exemples des de la guia i els reptes i l’efecte de la prevalença en les corbes. El resum fix es manté al peu de la finestra a 320, 390, 1.100, 1.280 i 1.440 píxels d’amplada. Al repositori, el fitxer de proves es trasllada a tests/verify.mjs perquè coincideixi amb la ruta del README i pugui llegir index.html.
