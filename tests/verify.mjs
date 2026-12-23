@@ -129,13 +129,24 @@ test('Q14, Q17 and Q20 load the numbers used in their questions', () => {
   near(q('Q14').auc,.5,0); near(q('Q17').sens,.9); near(q('Q17').spec,.9);
   near(q('Q17').lrPlus,9,1e-5); near(q('Q20').vpp,9/13,1e-6);
 });
+test('Sequential cases load the assumptions and answers used in the handbook', () => {
+  for (const [id,i,expected] of [['Q21',0,361/460],['Q22',0,19/118],['Q24',2,.01]]) {
+    const q=api.QUIZ_BANK.find(q=>q.id===id), m=evaluate(q.scenario);
+    const paths=api.sequenceRisks(q.scenario.prev/100,m,m,q.sequenceMode==='duplicate');
+    near(paths[i],expected,1e-6);
+  }
+  // With shared errors the second false-positive rate among first positives is 30%.
+  near(api.sequenceRisks(.01,{sens:.95,spec:.95,fpr:.05,fnr:.05},{sens:.95,spec:.70,fpr:.30,fnr:.05})[0],361/955,1e-12);
+});
 test('Quiz has balanced, valid correct-answer positions in all languages', () => {
-  assert.equal(api.QUIZ_BANK.length,20);
+  assert.equal(api.QUIZ_BANK.length,24);
   const positions=[0,0,0];
   for(const q of api.QUIZ_BANK) {
     positions[q.correct]++;
     for(const lang of ['ca','es','en']) { assert.equal(q.options[lang].length,3); assert.ok(q.question[lang] && q.explanation[lang]); }
-    assert.doesNotThrow(()=>evaluate(q.scenario));
+    if (q.guideTarget) {
+      for (const lang of ['ca','es','en']) assert.ok(api.HANDBOOK[lang].includes('id="'+q.guideTarget+'"'));
+    } else assert.doesNotThrow(()=>evaluate(q.scenario));
   }
   assert.ok(Math.max(...positions)-Math.min(...positions)<=1);
 });

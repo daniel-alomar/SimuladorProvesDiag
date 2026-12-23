@@ -12,9 +12,9 @@ Choose a scenario, predict what will happen and adjust one variable at a time. C
 
 ## What is included
 
-- **Interactive simulator:** adjustable distributions and thresholds, sensitivity and specificity, confusion matrix, predictive values, disease probability after two tests, likelihood ratios, ROC and precision–recall curves with their areas. The matrix summary can remain visible while you adjust the model.
+- **Interactive simulator:** adjustable distributions and thresholds, sensitivity and specificity, confusion matrix, predictive values, disease probability after two tests under different assumptions about dependence, likelihood ratios, ROC and precision–recall curves with their areas. The matrix summary can remain visible while you adjust the model.
 - **Theoretical foundations and clinical guide:** explanations, formulas, examples, scenario guide, glossary and references covering interpretation and model limitations.
-- **Cases and self-assessment:** twenty challenges with answer explanations and examples that load into the simulator.
+- **Cases and self-assessment:** 24 challenges with answer explanations and examples that load into the simulator.
 
 The ten scenarios cover elevated and decreased markers, different degrees of overlap and spread, sensitivity- or specificity-oriented strategies, low-prevalence screening, Bayes and AI scores. The integrated guide explains each scenario’s context and suggests an experiment.
 

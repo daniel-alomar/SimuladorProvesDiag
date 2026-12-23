@@ -152,3 +152,11 @@ S’han alineat les àrees amb els gràfics ROC i PR, millorat el mostreig de le
 Verificació amb 23 grups de proves numèriques i de coherència, 24 grups d’interacció en DOM simulat i comprovació del flux de dues proves en Chromium en tres idiomes. Revisió visual a 320, 390, 1.100 i 1.440 píxels d’amplada.
 
 La comprovació en Firefox 162.0.2 ha cobert el càlcul de les quatre combinacions, la repetició idèntica, la validació d’entrades, el canvi d’idioma, la càrrega d’exemples des de la guia i els reptes i l’efecte de la prevalença en les corbes. El resum fix es manté al peu de la finestra a 320, 390, 1.100, 1.280 i 1.440 píxels d’amplada. Al repositori, el fitxer de proves es trasllada a tests/verify.mjs perquè coincideixi amb la ruta del README i pugui llegir index.html.
+
+## Rendiment i dependència de les proves successives
+
+El panell separa la relació entre resultats del rendiment de la segona prova. La repetició exacta fixa les taxes de la primera i conserva la configuració anterior per recuperar-la en tornar a la independència condicional.
+
+El capítol de Bayes explica la dependència parcial amb un exemple numèric. La guia clínica distingeix la revisió de làmines, la repetició tècnica i el mostreig en una biòpsia. Quatre preguntes amb explicacions i accés al simulador o a la guia completen el bloc de proves successives en tres idiomes.
+
+Verificació amb 24 grups de proves numèriques i de coherència, 25 d’interacció simulada i comprovacions del flux en Firefox i Chromium. Ajustada la mida del selector en pantalles estretes després de comprovar-lo a 320 píxels.
