@@ -1,0 +1,203 @@
+    /* Learning hierarchy: observe → change → interpret. */
+    :root { --header-offset: 7.5rem; }
+    body { background: #f3f6fb; }
+    .skip-link { position: fixed; top: .5rem; left: .5rem; padding: .75rem 1rem; background: #fff; color: #1e40af; z-index: 100; transform: translateY(-180%); border: 2px solid #2563eb; border-radius: .5rem; }
+    .skip-link:focus { transform: translateY(0); }
+    .app-header { background: #fff; backdrop-filter: none; }
+    .brand-title { font-size: 1.1rem; }
+    .tab-btn { min-height: 44px; font-size: .85rem; padding: .6rem 1rem; }
+    .lang-btn { min-height: 36px; min-width: 38px; }
+    .tab-view { padding-top: 1.6rem; }
+    .scenario-status { align-self: center; background: #fff; border: 1px solid #dbe4f0; border-radius: .75rem; padding: .8rem 1rem; max-width: 310px; }
+    .scenario-status span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: #64748b; margin-bottom: .3rem; }
+    .scenario-status strong { font-size: .85rem; }
+    .teaching-badge { display: inline-flex; padding: .3rem .65rem; font-size: .72rem; font-weight: 700; border-radius: 2rem; color: #1e40af; background: #e8efff; margin-bottom: .5rem; }
+    .demo-button { display: inline-flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 42px; padding: .55rem .85rem; border-radius: .6rem; border: 1px solid #bfcee7; background: #fff; color: #1e40af; font: 650 .83rem var(--font-sans); line-height: 1.4; cursor: pointer; text-align: left; }
+    .demo-button:hover { background: #eef4ff; border-color: #2563eb; }
+    .sim-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr); grid-template-areas: 'chart controls' 'interpret controls' 'results results'; align-items: start; gap: 1.25rem; }
+    .sim-chart { grid-area: chart; }
+    .sim-controls { grid-area: controls; position: static; }
+    .sim-probabilities { grid-area: interpret; }
+    .sim-results { grid-area: results; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.25rem; }
+    .card { border-color: #dbe4f0; box-shadow: 0 3px 14px rgba(15,23,42,.035); }
+    .card-header { padding: 1rem 1.25rem; }
+    .step-label { display: block; font-size: .7rem; font-weight: 800; color: #1d4ed8; text-transform: uppercase; letter-spacing: .07em; margin-bottom: .4rem; }
+    .sim-chart #chartTitle { font-size: 1rem !important; }
+    .sim-chart #chartHelp { margin-top: .4rem; font-size: .78rem !important; }
+    .canvas-stage { min-height: 330px; }
+    .intrinsic-card { border: 0; border-top: 1px solid #e2e8f0; border-radius: 0 0 1rem 1rem; box-shadow: none; padding: .85rem 1rem; }
+    .intrinsic-card .kpi-box { padding: .65rem; }
+    .intrinsic-card .kpi-val { font-size: 1.6rem; }
+    .help-details { border-top: 1px solid #e2e8f0; font-size: .82rem; }
+    .help-details > summary { cursor: pointer; padding: .75rem 1rem; font-weight: 650; color: #334155; }
+    .help-details[open] > summary { color: #1d4ed8; }
+    .help-details .explanation-note { padding-top: 0; }
+    .sim-controls .card-pad { padding: 1.2rem; }
+    .sim-controls #settingsTitle { font-size: 1rem !important; }
+    .control-well { padding: .95rem; }
+    .num-input { width: 5.2rem; min-height: 36px; font-size: .83rem; }
+    input[type=range] { min-height: 24px; }
+    .dir-btn { min-height: 62px; }
+    .btn-primary { min-height: 38px; }
+    .experiment-prompt { margin: .25rem 0 .9rem; padding: .8rem 1rem; background: #eef4ff; color: #1e3a8a; border-left: 3px solid #2563eb; border-radius: .5rem; font-size: .84rem; }
+    .experiment-prompt:empty { display: none; }
+    .sim-probabilities { display: block; background: #fff; border: 1px solid #cddbf1; border-radius: 1rem; padding: 1rem 1.2rem; box-shadow: 0 3px 14px rgba(15,23,42,.035); }
+    .sim-probabilities h3 { font-size: 1rem; line-height: 1.45; margin-bottom: .4rem; }
+    .risk-hint { font-size: .8rem; color: #475569; margin-bottom: .85rem; }
+    .risk-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
+    .risk-card { margin: 0; padding: .8rem .7rem; border: 1px solid #dbe4f0; border-radius: .7rem; background: #f8faff; }
+    .risk-card dl { margin: 0; }
+    .risk-card dt { font-weight: 700; font-size: .78rem; min-height: 2.8em; }
+    .risk-card dd { margin: .3rem 0; font: 800 clamp(1.15rem,2vw,1.7rem) var(--font-mono); color: #1e3a8a; }
+    .risk-card small { display: block; font-size: .68rem; color: #475569; min-height: 2.8em; margin-top: .55rem; }
+    .risk-track { height: 5px; border-radius: 4px; background: #dce5f3; overflow: hidden; }
+    .risk-track span { display: block; height: 100%; width: 0; background: #3b65bb; }
+    .risk-context { font-size: .8rem; color: #475569; line-height: 1.6; margin-top: .8rem; }
+    .probability-footer { display: flex; justify-content: flex-end; margin-top: .5rem; }
+    .sim-results .section-eyebrow { font-size: .76rem; }
+    .sim-results .matrix-table { font-size: .85rem; }
+    .sim-results .cell-num { font-size: 1.4rem; }
+    .sim-results .matrix-cell { padding: .8rem .5rem; }
+    .sim-results .matrix-hdr { font-size: .8rem; }
+    .sim-results .roc-split { grid-template-columns: minmax(160px,.9fr) minmax(0,1fr); gap: 1rem; }
+    .sim-results .metric-pill { font-size: .8rem; padding: .6rem; }
+    .auc-ref-box { padding: 0; border: 0; background: transparent; }
+    .auc-ref-box .auc-mini-table { font-size: .78rem; }
+    .auc-ref-box .auc-ref-title { padding: .6rem; }
+    .manual-header { padding-bottom: 1.5rem; }
+    .manual-header h2 { font: 700 clamp(1.8rem,3vw,2.6rem)/1.2 var(--font-serif); letter-spacing: -.02em; margin: .4rem 0 .8rem; }
+    .manual-header p { max-width: 70ch; font-size: 1rem; color: #475569; line-height: 1.65; }
+    .editorial-layout { grid-template-columns: 235px minmax(0,1fr); gap: 2rem; align-items: start; }
+    .chapter-nav { top: var(--header-offset); max-height: calc(100vh - var(--header-offset) - 1rem); overflow-y: auto; padding: .8rem; border: 1px solid #dbe4f0; border-radius: .85rem; background: #fff; }
+    .chapter-nav > p { font-size: .72rem; padding: .3rem .6rem .7rem; color: #64748b; }
+    .chapter-nav > strong { padding: .4rem .6rem; font-size: .85rem; }
+    .chapter-link { line-height: 1.45; min-height: 44px; font-weight: 600; }
+    .chapter-link.active { background: #eef4ff; box-shadow: none; }
+    .handbook-article { max-width: 850px; min-width: 0; gap: 1.4rem; }
+    .theory-section { scroll-margin-top: var(--header-offset); padding: 2rem; border-color: #dbe4f0; }
+    .theory-section h2 { font-size: clamp(1.3rem,2vw,1.65rem); line-height: 1.35; padding: .4rem 0 .9rem; margin-bottom: 1rem; }
+    .theory-section h3 { font: 750 1rem/1.5 var(--font-sans); margin: 1.3rem 0 .6rem; }
+    .theory-section p { font-size: .97rem; line-height: 1.8; }
+    .theory-section .chapter-lead { font-size: 1.08rem; line-height: 1.65; font-weight: 650; color: #1e3a8a; padding: .85rem 1rem; background: #eef4ff; border-radius: .65rem; }
+    .chapter-body { margin-top: 1.4rem; }
+    .chapter-body > p:last-child { margin-bottom: 0; }
+    .reading-steps, .concept-list { padding-left: 1.35rem; margin: .8rem 0 1.2rem; }
+    .reading-steps li, .concept-list li { font-size: .95rem; line-height: 1.75; margin: .65rem 0; color: #334155; padding-left: .3rem; }
+    .reading-steps li::marker { color: #1d4ed8; font-weight: 800; }
+    .math-details { margin: 1rem 0; border: 1px solid #dbe4f0; border-radius: .6rem; background: #f8fafc; }
+    .math-details summary { padding: .85rem 1rem; cursor: pointer; font-size: .9rem; font-weight: 650; color: #1e40af; }
+    .math-details .formula-card { margin: 0; border-radius: 0 0 .6rem .6rem; padding: 1rem; font-size: .85rem; line-height: 1.9; white-space: normal; overflow-wrap: anywhere; }
+    .table-scroll { overflow-x: auto; border: 1px solid #dbe4f0; border-radius: .65rem; margin: 1.2rem 0; }
+    .learning-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .learning-table caption { text-align: left; padding: .85rem 1rem; font-weight: 750; background: #f0f5fd; color: #1e3a8a; }
+    .learning-table th, .learning-table td { text-align: left; padding: .8rem; line-height: 1.5; border-bottom: 1px solid #e2e8f0; }
+    .learning-table thead th { font-size: .78rem; color: #475569; background: #f8fafc; }
+    .learning-table tbody th { font-weight: 650; }
+    .learning-table tr:last-child > * { border-bottom: 0; }
+    .clinical-steps { list-style: none; counter-reset: clinical; padding: 0; }
+    .clinical-steps li { position: relative; counter-increment: clinical; padding-left: 3.2rem; margin: 1.4rem 0; }
+    .clinical-steps li::before { content: counter(clinical); position: absolute; left: 0; top: 0; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 50%; background: #e8efff; color: #1d4ed8; font-weight: 800; }
+    .clinical-steps h3 { margin-bottom: .25rem; }
+    .clinical-steps p { margin-bottom: 0; }
+    .clinical-pearl p { color: inherit; margin: .45rem 0 0; font-size: .9rem; }
+    .theory-section .source-note { font-size: .8rem; margin-top: 1rem; }
+    .glossary { margin: 1rem 0; }
+    .glossary > div { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #e2e8f0; }
+    .glossary dt { font-weight: 800; color: #1e3a8a; }
+    .glossary dd { font-size: .93rem; color: #334155; line-height: 1.65; }
+    .ref-item { overflow-wrap: anywhere; font-size: .83rem; }
+    .theory-section a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+    .quiz-toolbar { gap: 1.2rem; align-items: start; }
+    #lblQuizHeading { font-size: 1.6rem !important; }
+    #lblQuizSub { font-size: .9rem !important; max-width: 70ch; margin-top: .4rem; }
+    .quiz-question { font-size: 1rem; line-height: 1.65; }
+    .quiz-option { min-height: 44px; font-size: .9rem; line-height: 1.6; }
+    .challenge-card { padding: 1.25rem; border-color: #dbe4f0; }
+    .quiz-feedback { font-size: .88rem; line-height: 1.7; }
+    .filter-pill { min-height: 40px; }
+    .practice-note { font-size: .8rem; color: #64748b; margin: .8rem 0 1rem; }
+    @media (max-width: 1099px) {
+      .sim-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: 'chart' 'controls' 'interpret' 'results'; }
+      .sim-controls .card-pad { display: flex; }
+      .scenario-status { max-width: none; }
+      .editorial-layout { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+      .chapter-nav { position: static; max-height: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .chapter-nav > strong, .chapter-nav > p { grid-column: 1 / -1; }
+      .handbook-article { max-width: none; }
+    }
+    @media (max-width: 719px) {
+      .sim-results { grid-template-columns: minmax(0,1fr); }
+      .app-header { position: static; }
+      :root { --header-offset: 1rem; }
+      .theory-section { padding: 1.25rem; }
+      .sim-probabilities { padding: 1rem; }
+      .sim-results .roc-split { grid-template-columns: minmax(0,1fr); }
+      .roc-stage { width: 100%; max-width: 300px; margin: auto; }
+      .tooltip-box { width: min(13.5rem, 70vw); }
+    }
+    @media (max-width: 399px) {
+      .container { padding-left: .75rem; padding-right: .75rem; }
+      .risk-grid { grid-template-columns: minmax(0,1fr); }
+      .risk-card dt, .risk-card small { min-height: 0; }
+      .risk-card dd { font-size: 1.5rem; }
+      .chapter-nav { grid-template-columns: minmax(0,1fr); }
+      .glossary > div { grid-template-columns: minmax(0,1fr); gap: .3rem; }
+      .canvas-stage { min-height: 350px; }
+    }
+    @media print {
+      .app-header, .app-footer, .chapter-nav, .demo-button, .skip-link { display: none !important; }
+      body { background: #fff; }
+      .editorial-layout, .sim-grid { display: block; }
+      .theory-section { border: 0; box-shadow: none; padding: .5rem 0; }
+      .theory-section h2, .theory-section h3 { break-after: avoid; }
+      .learning-table, .clinical-steps li, .glossary > div { break-inside: avoid; }
+      .table-scroll { overflow: visible; }
+    }
+
+    /* Desktop composition: independently flowing columns, no reserved grid cells. */
+    :root { --ink: #162b3d; --accent-primary: #245c68; --accent-primary-soft: #edf6f5; --accent-primary-border: #bedbd6; }
+    body { background: #f2f4f2; color: var(--ink); }
+    .container { max-width: 1600px; padding-inline: clamp(1rem,2.5vw,2.5rem); }
+    .app-header { border-bottom: 1px solid #d9e2df; box-shadow: none; }
+    .tab-view { padding-top: 1.25rem; }
+    .teaching-badge { font-size: .64rem; background: #e2eeea; color: #32594f; border-radius: 4px; margin-bottom: .5rem; }
+    .scenario-status { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .7rem; max-width:none; padding: .7rem 0 0; margin-top:.8rem; border:0; border-top:1px solid #d6dfdb; background:transparent; border-radius:0; }
+    .scenario-status span { margin:0; font-size:.62rem; }
+    .scenario-status strong { font-size:.75rem; color:#264e54; }
+    .sim-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-areas:none; gap:1.15rem; align-items:start; }
+    .dashboard-stack { display:flex; flex-direction:column; gap:1.15rem; min-width:0; }
+    .sim-chart,.sim-controls,.sim-probabilities { grid-area:auto; min-width:0; }
+    .card,.sim-probabilities { border-radius:12px; border-color:#dbe3df; box-shadow:0 2px 4px #1c3d2c04; }
+    .step-label { color:#416e65; font-size:.64rem; letter-spacing:.09em; }
+    .card-header { padding:.95rem 1.1rem; }
+    .canvas-stage { min-height:300px; }
+    .sim-controls .card-pad { padding:1rem; gap:.85rem !important; }
+    .control-well { padding:.8rem; }
+    .experiment-prompt { font-size:.76rem; line-height:1.55; margin:0 0 .3rem; padding:.65rem .8rem; color:#24524d; background:#eef5ef; border-color:#518c7d; }
+    .intrinsic-card { padding:.75rem 1rem; }
+    #lblIntrinsicTitle { font-size:.61rem; line-height:1.5; letter-spacing:.035em; }
+    .risk-card { padding:.65rem; border-radius:8px; background:#f7faf9; border-color:#dbe5e1; }
+    .risk-card dt { font-size:.73rem; }
+    .risk-card dd { color:#235c63; font-variant-numeric:tabular-nums; }
+    .risk-card small { font-size:.65rem; }
+    .risk-track span { background:#447e79; }
+    .risk-context { font-size:.75rem; }
+    .result-card { min-width:0; }
+    .result-card .roc-split { grid-template-columns:minmax(160px,.9fr) minmax(0,1fr); }
+    .result-card .cell-num { font-size:1.5rem; }
+    .result-card .matrix-cell { padding:.8rem .5rem; }
+    .result-card .matrix-hdr { font-size:.8rem; }
+    .result-card .metric-pill { font-size:.78rem; }
+    .handbook-article { max-width:none; }
+    @media (max-width:1099px) {
+      .sim-grid { grid-template-columns:minmax(0,1fr); }
+      .dashboard-stack { display:none; }
+    }
+    @media (max-width:719px) {
+      .scenario-status { margin-top:.5rem; }
+      .result-card .roc-split { grid-template-columns:minmax(0,1fr); }
+      .risk-grid { gap:.4rem; }
+      .risk-card dd { font-size:1.2rem; }
+    }
+    @media print { .dashboard-stack { display:block; } .sim-grid { display:block; } }
+

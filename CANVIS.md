@@ -160,3 +160,60 @@ El panell separa la relació entre resultats del rendiment de la segona prova. L
 El capítol de Bayes explica la dependència parcial amb un exemple numèric. La guia clínica distingeix la revisió de làmines, la repetició tècnica i el mostreig en una biòpsia. Quatre preguntes amb explicacions i accés al simulador o a la guia completen el bloc de proves successives en tres idiomes.
 
 Verificació amb 24 grups de proves numèriques i de coherència, 25 d’interacció simulada i comprovacions del flux en Firefox i Chromium. Ajustada la mida del selector en pantalles estretes després de comprovar-lo a 320 píxels.
+
+## Dependència parcial i identitat de les mostres
+
+El simulador permet ajustar per separat la sensibilitat i l’especificitat de la segona prova després d’un primer positiu i després d’un primer negatiu. Cada fila es calcula a partir de les probabilitats conjuntes sense arrodonir. Si un camp és invàlid, l’altra fila conserva els seus resultats.
+
+El capítol de Bayes incorpora un exemple reproduïble amb taxes condicionals hipotètiques. La guia clínica presenta un cas fictici per distingir la reproductibilitat d’una anàlisi de la verificació de l’origen d’una mostra. Els reptes 25 al 27 treballen els dos càlculs i la traçabilitat. Els continguts estan disponibles en català, castellà i anglès.
+
+S’han superat 26 grups de proves numèriques i de coherència i 26 grups de proves d’interacció simulada. La revisió en Firefox i Chromium ha cobert la càrrega d’exemples, els canvis de mode, la validació i la disposició de la interfície entre 320 i 1.440 píxels.
+
+## Identificació de mostres i confirmació de resultats
+
+L’escenari 11 activa el mode avançat. També es pot activar manualment sota el resum de probabilitats de qualsevol escenari. Permet variar la probabilitat d’atribuir la mostra a una altra persona i la prevalença entre les mostres alienes. La matriu i el resum fix corresponen a la primera prova amb l’error d’identificació inclòs. Les corbes i les seves mètriques conserven el rendiment analític.
+
+La comparació distingeix la reutilització del material, una extracció amb identificació independent i una segona mostra amb identificació perfecta com a cas límit. El càlcul pressuposa errors analítics independents donat l’estat de les mostres. El mode avançat substitueix temporalment els ajustos manuals de dependència per evitar comptar dues vegades el mateix error.
+
+El capítol 6 presenta un exemple hipotètic d’identificació de mostres i enllaça les publicacions científiques sobre traçabilitat i verificació amb perfils d’ADN. Els reptes 28 a 30 completen el qüestionari en català, castellà i anglès.
+
+S’han superat 29 grups de proves numèriques i de coherència i 29 grups d’interacció simulada. La comprovació de les dotze probabilitats de les tres estratègies inclou una enumeració independent de l’origen i els resultats de les mostres. S’ha revisat el funcionament a Firefox i Chromium a amplades de 320, 390, 1.100 i 1.440 píxels.
+
+## Pestanya independent per a la identificació de mostres
+
+La quarta pestanya té controls, matriu i resultats propis. Canviar de pestanya conserva els ajustos dels dos espais, inclosos els valors personalitzats i condicionals de la segona prova. El botó de còpia transfereix la prevalença, la sensibilitat i l’especificitat de la primera prova sense vincular els canvis posteriors.
+
+L’escenari 11, la seva fitxa a la guia i els reptes 28 a 30 obren l’exemple inicial a la quarta pestanya. El simulador principal conserva l’escenari actiu. S’ha ajustat l’arrodoniment dels falsos positius per milió perquè coincideixi amb els exemples del qüestionari.
+
+S’han superat 29 grups de proves numèriques i de coherència i 29 grups d’interacció simulada. La revisió amb Firefox i Chromium ha cobert la navegació, la conservació dels ajustos i la visualització a 320, 390, 1.100 i 1.440 píxels.
+
+## Versió 2.0
+
+### Organització i simulació
+
+- Tres pestanyes principals. El simulador s’obre directament amb els controls del punt de tall i la prevalença, els indicadors principals i una visió general. La introducció i els experiments queden disponibles sota demanda.
+- Cinc vistes per triar què es vol observar. En pantalles amples, la distribució, la matriu i les corbes ROC i PR es mostren en paral·lel. En mòbils, el selector de vista ocupa menys espai i els controls principals es mantenen a mà.
+- Comparació de la primera prova amb una referència temporal. Inclou 17 files, diferències en punts percentuals per a les probabilitats i marques als gràfics. Els llindars de diferents escales no es resten.
+- Les proves successives tenen un espai propi que mostra les quatre combinacions de resultats. La identificació de mostres manté els seus ajustos independents dins del simulador. L’escenari 11 conserva la configuració de les altres proves.
+
+### Guia i qüestionari
+
+- Nou capítols, guia dels onze escenaris, exemples interactius, glossari i bibliografia en català, castellà i anglès.
+- El qüestionari permet practicar amb resposta immediata o fer una autoavaluació amb correcció al final. Inclou 33 reptes, resultats per tema i possibilitat de revisar i repetir errors o preguntes sense resposta.
+- S’han ajustat els valors inicials dels exemples dels reptes 3, 6, 11 i 30 i s’ha incorporat el retorn a la pregunta d’origen.
+
+### Manteniment i verificació
+
+- Les fonts es divideixen en components, estils, continguts i funcions dins de `src/`. L’HTML generat continua funcionant sense connexió. Les tres còpies de compatibilitat es generen a partir de les mateixes fonts.
+- Han passat els 32 grups de proves de càlcul i coherència i les [proves de navegador](tests/README.md) amb Chromium i Firefox. S’han revisat captures i comprovat vuit mides de finestra, de 320 × 640 a 1.920 × 1.080 píxels. S’ha corregit el desbordament de la guia en pantalles estretes.
+
+### Resum fix de la matriu
+
+El simulador s’obre amb la banda inferior desactivada, sense reservar espai ni duplicar la graella de població. La casella «Mostra el resum fix de la matriu» permet activar-la quan interessi mantenir els recomptes visibles. S’ha comprovat l’activació, la sincronització i la desactivació en Chromium i Firefox.
+
+### Llegenda i ajuda del simulador
+
+- La llegenda mostra la trama, la sigla i el nom complet de cada resultat. El nombre de columnes depèn de l’amplada del gràfic.
+- S’han retirat la banda inferior, la casella per fixar-la i la segona graella de població. La matriu conserva els recomptes i les 100 cel·les amb trames.
+- «Quin mode trio?» explica els tres modes i enllaça amb la introducció i els onze escenaris. Els experiments continuen disponibles als capítols de la guia.
+- L’ajuda al costat de la referència explica què es desa i què es conserva quan s’esborra. En proves successives, la pantalla indica que la comparació correspon a la primera prova.

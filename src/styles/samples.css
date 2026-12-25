@@ -1,0 +1,70 @@
+    #samplePanel { max-width:1420px; color:#344e54; font-size:.86rem; line-height:1.5; }
+    .sample-heading, .sample-actions { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+    .sample-heading { justify-content:space-between; margin-block:.3rem 1.25rem; gap:1rem; }
+    .sample-heading h2 { color:#153f45; font:650 clamp(1.7rem,3vw,2.55rem)/1.13 var(--font-serif); letter-spacing:-.03em; margin-bottom:.4rem; }
+    .sample-heading > div:first-child { flex:1 1 32rem; max-width:78ch; }
+    .sample-action { font:inherit; font-weight:650; color:#175763; cursor:pointer; padding:.58rem .85rem; border-radius:.5rem; border:1px solid #96b5ae; background:white; }
+    #sampleCopy { background:#205c66; color:white; border-color:#205c66; }
+    #sampleCopy:hover { background:#143e45; }
+    #sampleReset:hover { background:#e2eeeb; }
+    .sample-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:1rem; align-items:start; }
+    .sample-column { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); }
+    .sample-block { container-type:inline-size; min-width:0; border:1px solid #d5e2de; border-radius:.8rem; background:white; padding:clamp(.85rem,1.5vw,1.35rem); box-shadow:0 2px 4px #1c3d2c04; }
+    .sample-block h3, #sampleCompareTitle { line-height:1.35; color:#153f45; font-weight:750; font-size:1.08rem; margin-bottom:.65rem; }
+    #sampleOriginNote { margin-bottom:.8rem; }
+    #samplePanel input[type=radio] { flex:none; width:1.08rem; height:1.08rem; margin:0; accent-color:#165f64; cursor:pointer; }
+    .sample-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; align-items:start; }
+    .sample-fields>div { min-width:0; }
+    .sample-fields label { display:block; font-weight:700; margin-bottom:.25rem; }
+    .sample-fields small { display:block; font-size:.77rem; margin-top:.25rem; }
+    .sample-range, #sampleCustom { display:flex; align-items:center; gap:.55rem; }
+    .sample-fields :is(input,select) { min-width:0; min-height:2.55rem; width:100%; font:inherit; }
+    .sample-fields :is(input[type=number],select) { padding:.35rem .5rem; background:white; border:1px solid #91ada8; border-radius:.35rem; color:#163e44; }
+    #samplePanel input[type=number] { width:5.7rem; flex:none; font-variant-numeric:tabular-nums; }
+    #sampleCustom { margin-top:.35rem; justify-content:space-between; }
+    #samplePanel .sample-base { grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid #dae7e2; padding-bottom:.95rem; margin-bottom:.9rem; }
+    #samplePanel .sample-base input { width:100%; }
+    #sampleMath[open] > p { padding-inline:.9rem; }
+    #sampleFeedback { color:#922033; margin-top:.5rem; }
+    .sample-formula .equation { white-space:normal; overflow-wrap:anywhere; }
+    #samplePanel input[aria-invalid=true] { border-color:#922033; }
+    #samplePanel input[type=range] { margin:0; }
+    #samplePanel input[type=radio]:focus-visible { outline:3px solid #155da7; outline-offset:2px; }
+    #sampleCompare { min-width:0; margin:0; border:0; padding:0; }
+    #sampleHow { margin:0 0 .75rem; }
+    .sample-table { width:100%; table-layout:fixed; border-collapse:collapse; background:white; color:#163e44; font-variant-numeric:tabular-nums; }
+    .sample-table :is(th,td) { text-align:right; padding:.51rem .58rem; border-bottom:1px solid #d5e5e0; line-height:1.35; }
+    .sample-table th { overflow-wrap:anywhere; }
+    .sample-table th:first-child { text-align:left; width:42%; }
+    .sample-table thead th { background:#e2eeeb; font-size:.8rem; }
+    .sample-table td:last-child, .sample-pairs td { font-weight:750; color:#13545b; }
+    .sample-table label { cursor:pointer; display:flex; align-items:center; gap:.5rem; min-height:1.85rem; }
+    .sample-table tr:has(:checked) { background:#dcf2eb; box-shadow:inset 3px 0 #146366; }
+    #sampleDenominator, #sampleRound, #sampleFoot { font-size:.78rem; margin-top:.65rem; }
+    #sampleMatrix summary { padding-top:.85rem; color:#165462; cursor:pointer; font-weight:650; }
+    #sampleMatrix[open] summary { padding-bottom:.6rem; }
+    #sampleAssumption { padding:.6rem .8rem; background:#edf6f5; border-left:3px solid #397f78; margin-bottom:.8rem; }
+    .sample-pairs th:first-child { width:32%; }
+    .sample-pairs small { font-weight:500; display:block; font-size:.79rem; }
+    .sample-pairs td { font-size:1rem; }
+    #samplePanel .seq-notes { margin-top:.55rem; }
+    @media (max-width:940px) { .sample-grid { grid-template-columns:minmax(0,1fr); } #samplePanel { max-width:780px; } }
+    @container (max-width:32rem) {
+      .sample-fields { grid-template-columns:minmax(0,1fr); gap:.5rem; }
+      .sample-fields :is(input,select) { font-size:1rem; }
+      .sample-table :is(th,td) { padding:.4rem .3rem; font-size:.8rem; }
+      .sample-table label { gap:.28rem; }
+      .sample-fields.sample-base { gap:.45rem; }
+      .sample-base label { font-size:.8rem; }
+    }
+    @container (max-width:23rem) {
+      #samplePanel .sample-base { grid-template-columns:minmax(0,1fr); }
+      .sample-base > div { display:flex; gap:.25rem; align-items:center; justify-content:space-between; }
+      #samplePanel .sample-base input { width:6.25rem; }
+      .sample-table :is(th,td), .sample-pairs small { font-size:clamp(.69rem,4.2cqw,.79rem); padding:.38rem .12rem; }
+      .sample-table th:first-child { width:36%; }
+      .sample-table label { display:grid; gap:.2rem; }
+      .sample-pairs th:first-child { width:32%; }
+    }
+    #sampleOpen { margin-top:.85rem; display:block; text-align:left; font-size:.82rem; padding:.45rem 0; }
+    #samplePanel .sample-base { align-items:end; }

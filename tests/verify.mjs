@@ -9,9 +9,10 @@ new vm.Script(script); // Validate syntax of the entire application, not only th
 const context = vm.createContext({});
 vm.runInContext(script.slice(0, script.indexOf('    /* Safe storage helpers */')), context);
 vm.runInContext(script.slice(script.indexOf('    const I18N ='), script.indexOf('    function initAuthorship()')), context);
-const api = vm.runInContext('({ sequenceRisks, buildPrPoints, computeAuprc, scorePdf, scoreFromLatent, latentFromScore, normalCdf, normalSf, normalPdf, computeMetrics, ratesAt, buildRocPoints, optimizeYouden, densityDomain, PRESETS, QUIZ_BANK, I18N, HANDBOOK })', context);
+const api = vm.runInContext('({ sampleModel, COPY_FIRST, percentRates, PARTIAL_EXAMPLE, sequenceRisks, buildPrPoints, computeAuprc, scorePdf, scoreFromLatent, latentFromScore, normalCdf, normalSf, normalPdf, computeMetrics, ratesAt, buildRocPoints, optimizeYouden, densityDomain, PRESETS, QUIZ_BANK, I18N, HANDBOOK })', context);
 const near = (actual, expected, tolerance = 1e-7) => assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected} (tolerance ${tolerance})`);
 const evaluate = (s, direction = s.dir) => api.computeMetrics(s.cutoff, s.meanH, s.stdH, s.meanD, s.stdD, direction, s.prev);
+const continuousPresets = Object.values(api.PRESETS).filter(s => s !== api.PRESETS.sampleID);
 const model = s => ({ ...s, direction: s.dir });
 let passed = 0;
 function test(name, run) { run(); passed++; console.log(`PASS ${name}`); }
@@ -35,7 +36,7 @@ test('Default reference result', () => {
   assert.equal(m.vp+m.fn,150); assert.equal(m.vn+m.fp,850);
 });
 test('Reversing polarity reverses AUC and both classifications', () => {
-  for (const s of Object.values(api.PRESETS)) {
+  for (const s of continuousPresets) {
     const a=evaluate(s,'higher'),b=evaluate(s,'lower');
     near(a.auc+b.auc,1,1e-15); near(a.sens+b.sens,1,1e-15); near(a.spec+b.spec,1,1e-15);
     near(a.youden,-b.youden,1e-15);
@@ -59,7 +60,7 @@ test('AUC=0.5 permits a crossing ROC with unequal variances', () => {
   near(m.auc,.5,0); assert.ok(m.youden>.37);
 });
 test('Bayesian odds identities and fixed-distribution prevalence effects', () => {
-  for(const s of Object.values(api.PRESETS)) {
+  for(const s of continuousPresets) {
     for(const prev of [1,15,50,90]) {
       const m=evaluate({...s,prev}),o=prev/(100-prev);
       near(m.vpp,(o*m.lrPlus)/(1+o*m.lrPlus),1e-12);
@@ -70,7 +71,7 @@ test('Bayesian odds identities and fixed-distribution prevalence effects', () =>
   }
 });
 test('Population counts preserve total and disease margins', () => {
-  for(const s of Object.values(api.PRESETS)) for(const prev of [1,15,50,90]) for(const cutoff of [5,41,50,95]) {
+  for(const s of continuousPresets) for(const prev of [1,15,50,90]) for(const cutoff of [5,41,50,95]) {
     const m=evaluate({...s,prev,cutoff});
     assert.equal(m.vp+m.fn+m.vn+m.fp,1000);
     assert.equal(m.vp+m.fn,10*prev);
@@ -79,7 +80,7 @@ test('Population counts preserve total and disease margins', () => {
 });
 test('ROC endpoints, monotonicity and numerical area match directional AUC', () => {
   const extra={...api.PRESETS.troponin,meanH:10,stdH:25,meanD:90,stdD:3};
-  for(const s of [...Object.values(api.PRESETS),extra]) for(const dir of ['higher','lower']) {
+  for(const s of [...continuousPresets,extra]) for(const dir of ['higher','lower']) {
     const points=api.buildRocPoints(model({...s,dir}));
     near(points[0].fpr,0,0); near(points[0].sens,0,0);
     near(points.at(-1).fpr,1,0); near(points.at(-1).sens,1,0);
@@ -132,28 +133,56 @@ test('Q14, Q17 and Q20 load the numbers used in their questions', () => {
 test('Sequential cases load the assumptions and answers used in the handbook', () => {
   for (const [id,i,expected] of [['Q21',0,361/460],['Q22',0,19/118],['Q24',2,.01]]) {
     const q=api.QUIZ_BANK.find(q=>q.id===id), m=evaluate(q.scenario);
-    const paths=api.sequenceRisks(q.scenario.prev/100,m,m,q.sequenceMode==='duplicate');
+    const paths=api.sequenceRisks(q.scenario.prev/100,m,...(q.sequenceMode==='duplicate' ? api.COPY_FIRST : [m]));
     near(paths[i],expected,1e-6);
   }
-  // With shared errors the second false-positive rate among first positives is 30%.
-  near(api.sequenceRisks(.01,{sens:.95,spec:.95,fpr:.05,fnr:.05},{sens:.95,spec:.70,fpr:.30,fnr:.05})[0],361/955,1e-12);
+});
+test('Conditional rates reproduce both quiz branches and all four joint probabilities', () => {
+  const x = api.PARTIAL_EXAMPLE;
+  const first = api.percentRates(95,95);
+  const pos = api.percentRates(x.seqPosSens,x.seqPosSpec);
+  const neg = api.percentRates(x.seqNegSens,x.seqNegSpec);
+  // One million people. True cases in the four cells: 9025, 475, 400, 100.
+  const expected = [9025/23875,475/35125,400/19210,100/921790];
+  const rows = api.sequenceRisks(.01,first,pos,neg);
+  expected.forEach((v,i)=>near(rows[i],v,1e-14));
+  for (const [id,i] of [['Q25',0],['Q26',2]]) {
+    const q=api.QUIZ_BANK.find(q=>q.id===id);
+    assert.equal(q.sequenceMode,'partial');
+    near(api.sequenceRisks(q.scenario.prev/100,evaluate(q.scenario),pos,neg)[i],expected[i],1e-6);
+    near(parseFloat(q.options.en[q.correct])/100,expected[i],.0001);
+  }
+  for(const lang of ['ca','es','en']) assert.ok(api.HANDBOOK[lang].includes('data-partial-example'));
+});
+test('Conditional rows vary independently and handle boundaries',()=>{
+  const first=api.percentRates(91,93), a=api.percentRates(80,90), b=api.percentRates(60,70);
+  const common=api.sequenceRisks(.2,first,a);
+  assert.deepEqual(api.sequenceRisks(.2,first,a,a),common);
+  assert.deepEqual(api.sequenceRisks(.2,first,a,b).slice(0,2),common.slice(0,2));
+  assert.deepEqual(api.sequenceRisks(.2,first,b,a).slice(2),common.slice(2));
+  const impossible=api.sequenceRisks(.2,first,api.percentRates(0,100),b);
+  assert.equal(impossible[0],null);
+  near(impossible[1],.182/(.182+.056));
+  for (const p of [0,1]) for (const risk of api.sequenceRisks(p,first,a,b)) assert.equal(risk,p);
 });
 test('Quiz has balanced, valid correct-answer positions in all languages', () => {
-  assert.equal(api.QUIZ_BANK.length,24);
+  assert.equal(api.QUIZ_BANK.length,33);
   const positions=[0,0,0];
   for(const q of api.QUIZ_BANK) {
     positions[q.correct]++;
     for(const lang of ['ca','es','en']) { assert.equal(q.options[lang].length,3); assert.ok(q.question[lang] && q.explanation[lang]); }
     if (q.guideTarget) {
       for (const lang of ['ca','es','en']) assert.ok(api.HANDBOOK[lang].includes('id="'+q.guideTarget+'"'));
+    } else if (q.sequenceMode==='sample') {
+      assert.equal(q.scenario,api.PRESETS.sampleID);
     } else assert.doesNotThrow(()=>evaluate(q.scenario));
   }
   assert.ok(Math.max(...positions)-Math.min(...positions)<=1);
 });
-test('All languages contain matching keys and nine handbook sections', () => {
+test('All languages contain matching keys and twelve handbook sections', () => {
   for(const lang of ['ca','es','en']) {
     assert.deepEqual(Object.keys(api.I18N[lang]).sort(),Object.keys(api.I18N.ca).sort());
-    assert.equal((api.HANDBOOK[lang].match(/<section /g)||[]).length,9);
+    assert.equal((api.HANDBOOK[lang].match(/class="theory-section"/g)||[]).length,12);
   }
 });
 test('PR baseline, prevalence dependence, undefined no-case population and threshold invariance', () => {
@@ -193,7 +222,7 @@ test('Two 95% tests at 1% prevalence: all four paths and identical repeats', () 
   const test = {sens:.95, spec:.95, fpr:.05, fnr:.05};
   const paths = api.sequenceRisks(.01,test,test);
   [361/460,.01,.01,1/35740].forEach((value,i) => near(paths[i],value,1e-14));
-  const identical = api.sequenceRisks(.01,test,null,true);
+  const identical = api.sequenceRisks(.01,test,...api.COPY_FIRST);
   near(identical[0],95/590);
   near(identical[3],5/9410);
   assert.equal(identical[1],null);
@@ -216,6 +245,100 @@ test('Second test uses the correct conditional branch and handles impossible out
   assert.equal(noFirstPositive[1],null);
   const tiny = api.sequenceRisks(.5,{...first,sens:1,fpr:1e-25}, {sens:0,fpr:1,fnr:1,spec:0});
   assert.equal(tiny[0],0);
+});
+
+test('Sample identification, scenario 11 and quiz use the same synthetic population',()=>{
+  const preset=api.PRESETS.sampleID;
+  const assay=api.percentRates(preset.sensPct,preset.specPct);
+  near(assay.sens,.999,1e-14);near(assay.spec,.999,1e-14);
+  const x=api.sampleModel(preset.prev/100,assay,preset.errorPct/100);
+  near(x.effective.sens,.9980519,1e-14); near(x.effective.spec,.9989501,1e-14);
+  near(x.single.fpMillion,997.405,1e-9);
+  near(x.shared.fpMillion,48.355,1e-9);
+  near(x.independent.fpMillion,1.0471755095,1e-9);
+  near(x.verified.fpMillion,.997405,1e-9);
+  near(x.shared.risks[0],.9990309813430592,1e-14);
+  near(x.independent.risks[0],.999978975092693,1e-14);
+  for (const id of ['Q28','Q29','Q30']) {
+    const q=api.QUIZ_BANK.find(q=>q.id===id);
+    assert.equal(q.scenario,preset);assert.equal(q.sequenceMode,'sample');
+  }
+  for(const lang of Object.keys(api.I18N)) {
+    const example=api.HANDBOOK[lang].split('id="sampleIdentity"')[1].split('id="sampleMath"')[0];
+    for (const doi of ['10.1136/jclinpath-2011-200519','10.1200/JCO.2010.32.1646']) {
+      assert.ok(example.includes('https://doi.org/'+doi));
+    }
+    assert.match(example,/hipotètic|hipotético|hypothetical/i);
+    assert.ok(api.HANDBOOK[lang].includes('data-load-scenario="sampleID"'));
+  }
+});
+test('Enumeration of joint sample status and assay outcomes matches all 12 posteriors',()=>{
+  for (const [p,e,q] of [[.23,.035,.61],[.05,0,.2],[.6,1,1],[.21,1,0],[.5,.4,.5],[1,.5,.1],[0,.32,.6]]) {
+    const rates=api.percentRates(82,94);
+    const x=api.sampleModel(p,rates,e,q);
+    for(const mode of ['shared','independent','verified']) {
+      const weights=[[0,0,0,0],[0,0,0,0]];
+      for(const d of [0,1]) {
+        const sources=[[d,1-e],[1,e*q],[0,e*(1-q)]];
+        for (const [a,pa] of sources) {
+          const second=mode==='shared'?[[a,1]]:mode==='verified'?[[d,1]]:sources;
+          for (const [b,pb] of second) {
+            for(let i=0;i<4;i++) {
+              const ar=a?[.82,.18]:[.06,.94], br=b?[.82,.18]:[.06,.94];
+              weights[d][i]+=(d?p:1-p)*pa*pb*ar[Math.floor(i/2)]*br[i%2];
+            }
+          }
+        }
+      }
+      for(let i=0;i<4;i++) near(x[mode].risks[i],weights[1][i]/(weights[1][i]+weights[0][i]),1e-13);
+      near(x[mode].fpMillion,1e6*weights[0][0],1e-8);
+    }
+    const a=x.effective;
+    assert.equal(a.vp+a.fp+a.vn+a.fn,1000);
+    near(a.sens+a.fnr,1,1e-14);near(a.spec+a.fpr,1,1e-14);
+    near(a.youden,(1-e)*(.82-.06),1e-14);
+  }
+});
+test('Perfect assays retain specimen errors, verified repeats resolve them in the model',()=>{
+  const perfect=api.percentRates(100,100);
+  const x=api.sampleModel(.5,perfect,.1,.2);
+  assert.equal(x.shared.risks[1],null);assert.equal(x.shared.risks[2],null);
+  near(x.shared.fpMillion,10000,1e-10);near(x.independent.fpMillion,200,1e-10);
+  assert.equal(x.verified.fpMillion,0);
+  assert.deepEqual([...x.verified.risks],[1,0,1,0]);
+  const y=api.sampleModel(.35,perfect,0);
+  for(const mode of ['shared','independent','verified']) assert.deepEqual([...y[mode].risks],[1,null,null,0]);
+  for(const bad of [NaN,-.1,1.01,Infinity]) assert.throws(()=>api.sampleModel(.2,perfect,bad));
+});
+
+test('Quiz demonstrations start at the values stated in their questions',()=>{
+  const questions=new Map(api.QUIZ_BANK.map(q=>[q.id,q.scenario]));
+  assert.equal(questions.size,api.QUIZ_BANK.length);
+  assert.equal(questions.get('Q3').cutoff,40);
+  for(const id of ['Q6','Q11']) assert.equal(questions.get(id).prev,5);
+  for(const [id,p] of [['Q31',1],['Q32',10],['Q33',1]]) {
+    const s=questions.get(id);
+    assert.deepEqual({...s},{...api.PRESETS.radiographyAI,prev:p});
+  }
+});
+test('Guide navigation and scenario buttons work in every language',()=>{
+  const targets=Array.from(html.matchAll(/class="chapter-link[^"]*"[^>]*data-target="([^"]+)"/g),m=>m[1]);
+  assert.equal(new Set(targets).size,12);
+  for(const body of Object.values(api.HANDBOOK)){
+    for(const id of targets) assert.equal(body.split('id="'+id+'"').length,2,id);
+    const scenarios=new Set(Array.from(body.matchAll(/data-load-scenario="([^"]+)"/g),m=>m[1]));
+    assert.deepEqual(scenarios,new Set(Object.keys(api.PRESETS)));
+  }
+});
+test('Reference deltas use percentage points, integer counts and safe rounding',()=>{
+  const comparison=vm.createContext({state:{lang:'ca'}});
+  vm.runInContext(script.slice(script.indexOf('// A snapshot owns'),script.indexOf('const byId=id=>')),comparison);
+  const delta=comparison.difference;
+  assert.equal(delta(.9118,.4844),'+42,74 pp');
+  assert.equal(delta(.1,.100001),'0,00 pp');
+  assert.equal(delta(7,11,'count'),'-4');
+  assert.equal(delta(.9901,.9900,'area'),'+0,0001');
+  for(const value of [Infinity,NaN,null]) assert.equal(delta(1,value),'—');
 });
 
 console.log(`\n${passed} regression groups passed.`);

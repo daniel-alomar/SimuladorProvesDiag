@@ -1,0 +1,48 @@
+<main aria-labelledby="tab-cases" class="tab-view" hidden id="view-cases" role="tabpanel" tabindex="0">
+  <div class="container quiz-layout">
+    <section class="quiz-toolbar" aria-labelledby="lblQuizHeading">
+      <div class="quiz-intro">
+        <h2 id="lblQuizHeading">Posa a prova el teu raonament</h2>
+        <p id="lblQuizSub"></p>
+        <div class="quiz-mode-group" role="group" aria-labelledby="lblQuizMode">
+          <span class="sr-only" id="lblQuizMode"></span>
+          <button type="button" class="filter-pill" id="quizModeLearn">Aprenentatge</button>
+          <button type="button" class="filter-pill" id="quizModeAssess">Autoavaluació</button>
+        </div>
+        <p id="quizModeDescription"></p>
+      </div>
+      <div class="quiz-filter-panel">
+        <h3 id="lblQuizTopics"></h3>
+        <div class="filter-pills" id="quizFilters" role="group" aria-labelledby="lblQuizTopics">
+          <button class="filter-pill" data-category="all" id="btnFilterAll" type="button"></button>
+          <button class="filter-pill" data-category="cutoff" id="btnFilterCutoff" type="button"></button>
+          <button class="filter-pill" data-category="matrix" id="btnFilterMatrix" type="button"></button>
+          <button class="filter-pill" data-category="prevalence" id="btnFilterPrev" type="button"></button>
+          <button class="filter-pill" data-category="roc" id="btnFilterRoc" type="button"></button>
+          <button class="filter-pill" data-category="pr" id="btnFilterPr" type="button"></button>
+          <button class="filter-pill" data-category="bayes" id="btnFilterBayes" type="button"></button>
+          <button class="filter-pill" data-category="sequence" id="btnFilterSequence" type="button"></button>
+        </div>
+      </div>
+      <p class="practice-note" id="practiceOnly"></p>
+    </section>
+    <div class="quiz-controls">
+      <p id="quizScoreText"></p>
+      <div class="quiz-actions">
+        <button type="button" class="btn-link" id="quizListToggle"></button>
+        <button type="button" class="btn-link" id="quizRetryLearn" hidden></button>
+      </div>
+    </div>
+    <p aria-atomic="true" aria-live="polite" class="sr-only" id="quizAnnouncement" role="status"></p>
+    <div id="quizResults" hidden></div>
+    <div class="challenges-grid" id="quizListContainer"></div>
+    <div id="quizNavigation" class="quiz-navigation" hidden>
+      <button type="button" class="btn-link" id="quizPrevious"></button>
+      <span id="quizPosition"></span>
+      <button type="button" class="btn-link" id="quizNext"></button>
+    </div>
+    <div class="quiz-submit" id="quizSubmitRow" hidden>
+      <button type="button" class="btn-primary" id="quizSubmit"></button>
+    </div>
+  </div>
+</main>

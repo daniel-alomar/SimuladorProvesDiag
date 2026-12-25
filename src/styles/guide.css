@@ -1,0 +1,149 @@
+#view-theory .chapter-nav {
+  align-self: start;
+  display: grid;
+  gap: .55rem;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: calc(100dvh - var(--header-offset) - 1rem);
+  scrollbar-gutter: stable;
+}
+
+.chapter-nav-group {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: .12rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.chapter-nav-group > p {
+  margin: 0;
+  padding: .2rem .55rem;
+  font-size: .73rem;
+  font-weight: 750;
+  color: var(--text-secondary);
+}
+
+.chapter-nav-group .chapter-link {
+  min-width: 0;
+  padding: .45rem .55rem;
+  overflow-wrap: anywhere;
+}
+
+.guide-part {
+  display: grid;
+  min-width: 0;
+  gap: 1.15rem;
+}
+
+.guide-part + .guide-part {
+  margin-top: 1rem;
+}
+
+.guide-part > h3 {
+  font: 700 clamp(1.25rem, 2.4vw, 1.65rem)/1.3 var(--font-serif);
+  margin: 0;
+  padding: .1rem 0 .45rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.theory-section .guide-chapter-title {
+  font: 700 clamp(1.3rem, 2vw, 1.65rem)/1.35 var(--font-serif);
+  color: var(--text-main);
+  margin: 0 0 1rem;
+  padding: .25rem 0 .85rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.theory-section .guide-subheading {
+  font: 750 1rem/1.5 var(--font-sans);
+  margin: 1.3rem 0 .6rem;
+  scroll-margin-top: var(--header-offset);
+}
+
+.theory-section .clinical-steps .guide-subheading {
+  margin-bottom: .25rem;
+}
+
+.theory-section .guide-question {
+  margin: 0 0 1rem;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.guide-question strong {
+  display: block;
+  color: var(--accent-primary);
+  font-size: .78rem;
+}
+
+.guide-practice {
+  margin-top: 1.35rem;
+  padding: .95rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.theory-section .guide-practice .guide-subheading {
+  margin: 0 0 .35rem;
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .5rem;
+}
+
+.guide-actions > button,
+button[data-guide-jump] {
+  min-height: 44px;
+}
+
+.guide-actions > button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (max-width: 1099px) {
+  #view-theory .chapter-nav {
+    max-height: none;
+    scrollbar-gutter: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  #view-theory .chapter-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 399px) {
+  #view-theory .chapter-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .guide-part > h3,
+  .theory-section .guide-chapter-title,
+  .theory-section .guide-subheading {
+    break-after: avoid;
+  }
+
+  .guide-actions,
+  button[data-guide-jump] {
+    display: none !important;
+  }
+}
+.guide-part{grid-template-columns:minmax(0,1fr)}
+.guide-part>*,.guide-practice,.guide-actions{min-width:0;overflow-wrap:anywhere}
+#view-theory .guide-subheading{scroll-margin-top:0}
+#handbookBody .formula-card{max-width:100%;overflow-x:auto}
+#handbookBody .equation{white-space:normal;overflow-wrap:anywhere}
+#handbookBody .math-fraction{max-width:100%}
+@media print{#view-theory .chapter-nav{display:none!important}}

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Daniel Alomar-Claramonte; Jordi Piera-Jimenez; Ferran Torres; Laia Humbert-Vidan; Caridad Pontes; Gerard Carot-Sans" id="metaAuthor" name="author"/>
+<meta content="Simulador de Proves Diagnòstiques (100% Offline): eina interactiva d'epidemiologia clínica i bioestadística per a l'anàlisi de proves diagnòstiques, corbes ROC, teorema de Bayes i 33 reptes d'autoavaluació." name="description"/>
+<title>Simulador de Proves Diagnòstiques | Diagnostic Test Simulator</title>
+<style>
+<!--styles-->
+</style>
+</head>
+<body><a class="skip-link" href="#view-sim" id="skipToContent">Anar al contingut</a>
+<header class="app-header">
+<div class="container">
+<div class="header-top">
+<div class="brand-group">
+<div aria-hidden="true" class="brand-logo">Δ</div>
+<div style="min-width: 0;">
+<h1 class="brand-title" id="appTitle">Simulador de Proves Diagnòstiques</h1>
+<p class="brand-subtitle" id="appSubtitle">Simulació interactiva de llindars de decisió, corbes ROC, valors predictius i teorema de Bayes</p>
+</div>
+</div>
+</div>
+<nav class="nav-tabs" role="tablist">
+<button aria-controls="view-sim" aria-selected="true" class="tab-btn active" data-tab="sim" id="tab-sim" role="tab" tabindex="0" type="button">
+<svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15">
+<path d="M3 3v18h18M7 16c2-6 4-6 6 0s4 6 6 0" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="tabSimTitle">1. Simulador Interactiu</span>
+</button>
+<button aria-controls="view-theory" aria-selected="false" class="tab-btn" data-tab="theory" id="tab-theory" role="tab" tabindex="-1" type="button">
+<svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="tabTheoryTitle">2. Fonaments Teòrics i Guia Clínica</span>
+</button>
+<button aria-controls="view-cases" aria-selected="false" class="tab-btn" data-tab="cases" id="tab-cases" role="tab" tabindex="-1" type="button">
+<svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15">
+<path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="tabCasesTitle">3. Casos Clínics i Autoavaluació</span>
+</button>
+</nav>
+<div aria-label="Language selector" class="lang-switcher" role="group">
+<button class="lang-btn active" data-lang="ca" type="button">CA</button>
+<button class="lang-btn" data-lang="es" type="button">ES</button>
+<button class="lang-btn" data-lang="en" type="button">EN</button>
+</div>
+</div>
+</header>
+
+<div class="task-return" hidden><button type="button" class="btn-link" id="quizReturn"></button></div>
+<main aria-labelledby="tab-sim" class="tab-view active" id="view-sim" role="tabpanel" tabindex="0">
+
+<div class="container work-nav">
+ <div role="group" aria-labelledby="tabSimTitle" class="modes">
+  <button type="button" data-mode="test" aria-describedby="testHelp" id="modeTest"></button>
+  <button type="button" data-mode="sequence" aria-describedby="sequenceHelp" id="modeSequence"></button>
+  <button type="button" data-mode="samples" aria-describedby="samplesHelp" id="tabSamplesTitle"></button>
+ </div>
+ <button type="button" class="btn-link" id="modeHelpToggle" aria-expanded="false" aria-controls="modeHelp"></button>
+ <div id="modeHelp" class="context-help" hidden>
+  <dl>
+   <div><dt data-label="modeTest"></dt><dd id="testHelp"></dd></div>
+   <div><dt data-label="modeSequence"></dt><dd id="sequenceHelp"></dd></div>
+   <div><dt data-label="tabSamplesTitle"></dt><dd id="samplesHelp"></dd></div>
+  </dl>
+  <div class="help-links">
+   <button aria-controls="view-theory" class="btn-link" id="audienceLink" type="button"></button>
+   <button aria-controls="view-theory" class="btn-link" id="scenarioGuideLink" type="button"></button>
+  </div>
+ </div>
+</div>
+<div class="container" id="workbench" data-focus="overview">
+ <p class="experiment-prompt" id="experimentPrompt" role="status"></p>
+ <div class="instruments">
+  <div class="scenario">
+<div class="preset-box">
+<label for="presetSelect" id="lblPresets" style="font-weight: 700; color: var(--text-secondary);">Escenari:</label>
+<select class="preset-select" id="presetSelect">
+<option disabled="" value="custom">Personalitzat / exercici</option>
+<option value="troponin">1. Troponina (Marcador elevat)</option>
+<option value="platelets">2. Plaquetes (Marcador disminuït)</option>
+<option value="highSeparation">3. Test excel·lent (Alta separació)</option>
+<option value="highOverlap">4. Test feble (Gran solapament)</option>
+<option value="unequalVariance">5. Dispersió asimètrica (σM &gt; σS)</option>
+<option value="ruleOutDdimer">6. Cribratge / Exclusió (Dímer-D · SnNout)</option>
+<option value="ruleInOnco">7. Confirmació Oncològica (SpPin)</option>
+<option value="rareScreening">8. Cribratge Malaltia Rara (Prev. 1%)</option>
+<option value="bayes">9. Bayes · sensibilitat i especificitat del 90%</option><option value="radiographyAI">10. IA de radiografies · score i baixa prevalença</option><option value="sampleID">11. Identificació de la mostra</option></select>
+</div>
+   <div class="scenario-line"><span id="activeScenarioName"></span><button type="button" id="btnReset" class="btn-link"></button></div>
+  </div>
+<div class="control-well">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; flex-wrap: wrap;">
+<div>
+<span id="lblThreshold" style="font-size: 0.76rem; font-weight: 800;">Llindar de decisió (c):</span>
+<strong id="thresholdDisplay" style="font-family: var(--font-mono); color: var(--accent-primary); font-size: 0.9rem; margin-left: 0.25rem;">50.0</strong>
+</div>
+</div>
+<div class="slider-row">
+<input id="thresholdSlider" max="95" min="5" step="0.1" type="range" value="50"/>
+<input class="num-input" id="thresholdInput" max="95" min="5" step="0.1" type="number" value="50"/>
+</div>
+</div>
+<div class="control-well">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+<span id="lblPrevTitle" style="font-size: 0.76rem; font-weight: 800;">Prevalença poblacional (P):</span>
+<strong id="prevDisplay" style="font-family: var(--font-mono); font-size: 0.88rem; color: #0284c7;">15%</strong>
+</div>
+<div class="slider-row">
+<input id="prevSlider" max="90" min="1" step="1" type="range" value="15"/>
+<input class="num-input" id="prevInput" max="90" min="1" step="1" type="number" value="15"/>
+</div>
+</div>
+ </div>
+<p aria-live="polite" class="input-feedback" id="inputFeedback" role="status"></p>
+
+ <div class="readings" id="readings">
+  <div><span id="lblSensTitle"></span><strong id="statSensitivity"></strong><small id="deltaSens"></small></div>
+  <div><span id="lblSpecTitle"></span><strong id="statSpecificity"></strong><small id="deltaSpec"></small></div>
+  <div><span id="priorLabel"></span><strong id="readPrior"></strong><small id="deltaPrev"></small></div>
+  <div><span id="posLabel"></span><strong id="readPPV"></strong><small id="deltaPPV"></small></div>
+  <div><span id="negLabel"></span><strong id="readNeg"></strong><small id="deltaNeg"></small></div>
+ </div>
+ <div class="viewbar">
+  <div class="views" id="focusTools" role="group" aria-labelledby="focusLabel">
+   <span id="focusLabel"></span>
+   <select id="focusPicker" aria-labelledby="focusLabel"></select>
+   <button id="focusOverview" data-focus="overview"></button>
+   <button id="focusMatrix" data-focus="matrix"></button>
+   <button id="focusCurves" data-focus="curves"></button>
+   <button id="focusProbability" data-focus="probability"></button>
+   <button id="focusDistributions" data-focus="distributions"></button>
+  </div>
+  <span id="refScope" hidden></span>
+  <div class="ref-tools">
+   <button id="saveRef" type="button" aria-describedby="saveRefHelp"></button>
+   <button id="clearRef" type="button" aria-describedby="clearRefHelp" hidden></button>
+   <button type="button" id="refHelpToggle" aria-expanded="false" aria-controls="refHelp" aria-labelledby="refHelpLabel"><span aria-hidden="true">?</span><span id="refHelpLabel" class="sr-only"></span></button>
+  </div>
+ </div>
+ <div id="refHelp" class="context-help" hidden>
+  <dl>
+   <div><dt data-label="saveRef"></dt><dd id="saveRefHelp"></dd></div>
+   <div><dt data-label="clearRef"></dt><dd id="clearRefHelp"></dd></div>
+  </dl>
+ </div>
+ <div id="compareBar">
+  <strong id="quickDelta"></strong><span id="refKey"></span>
+  <button class="btn-link" id="compareToggle" aria-expanded="false" aria-controls="comparePanel"></button>
+ </div>
+ <section id="comparePanel" class="card card-pad" hidden>
+  <table><caption id="refDescription"></caption><thead><tr><th id="metricName"></th><th id="refName"></th><th id="currentName"></th><th id="changeName"></th></tr></thead><tbody id="comparisonRows"></tbody></table>
+  <p id="refHint"></p>
+ </section>
+ <div id="simAnnouncements" class="sr-only" aria-live="polite"></div>
+ <div class="study-grid">
+<section id="sequenceResults" class="card card-pad" aria-labelledby="seqCaption">
+    <table class="seq-table" aria-describedby="seqFoot">
+      <caption id="seqCaption"></caption>
+      <thead><tr><th scope="col" id="seqFirst"></th><th scope="col" id="seqPlus"></th><th scope="col" id="seqMinus"></th></tr></thead>
+      <tbody aria-live="polite" aria-atomic="true">
+        <tr><th scope="row"><span id="seqPos"></span> <span id="seqPriorP"></span></th><td id="seqPP"></td><td id="seqPN"></td></tr>
+        <tr><th scope="row"><span id="seqNeg"></span> <span id="seqPriorN"></span></th><td id="seqNP"></td><td id="seqNN"></td></tr>
+      </tbody>
+    </table>
+    <p id="seqFoot"></p>
+    <p id="seqIntro"></p>
+</section>
+<div class="card sim-chart" id="chartPanel">
+<div class="card-header">
+<div>
+<h2 id="chartTitle" style="font-size: 0.92rem; font-weight: 800;">Distribucions de Densitat Poblacional i Punt de Tall</h2>
+</div>
+<span id="dirBadge" style="font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--accent-primary-soft); color: var(--accent-primary); border: 1px solid var(--accent-primary-border);">
+              Valors ALTS → Malaltia
+            </span>
+</div>
+<div class="canvas-stage">
+<canvas aria-describedby="densitySummary modelNote" aria-labelledby="chartTitle" id="densityCanvas" role="img"></canvas>
+</div>
+<p class="sr-only" id="densitySummary"></p>
+<details class="help-details"><summary id="densityDetailsTitle"></summary>
+<p id="chartHelp" style="font-size: 0.73rem; color: var(--text-muted);">Arrossega el llindar o ajusta’l amb el control numèric o el teclat. Passa el cursor per inspeccionar valors.</p>
+<p class="explanation-note" id="modelNote"></p>
+<p class="pattern-guide" id="patternGuide"></p><div class="legend-grid">
+<div class="legend-item">
+<span aria-hidden="true" class="dot pattern-vn" style="background: #14b8a6;"></span>
+<strong data-abbrev="VN">VN</strong>
+<span id="lblVNSub">Negatius veritables</span>
+</div>
+<div class="legend-item">
+<span aria-hidden="true" class="dot pattern-fp" style="background: #f43f5e;"></span>
+<strong data-abbrev="FP">FP</strong>
+<span id="lblFPSub">Falsos positius</span>
+</div>
+<div class="legend-item">
+<span aria-hidden="true" class="dot pattern-fn" style="background: #6366f1;"></span>
+<strong data-abbrev="FN">FN</strong>
+<span id="lblFNSub">Falsos negatius</span>
+</div>
+<div class="legend-item">
+<span aria-hidden="true" class="dot pattern-vp" style="background: #f59e0b;"></span>
+<strong data-abbrev="VP">VP</strong>
+<span id="lblVPSub">Positius veritables</span>
+</div>
+</div>
+</details>
+</div>
+<section class="card card-pad" id="controlsPanel">
+<h3 id="settingsTitle" style="font-size: 0.88rem; font-weight: 800;">Paràmetres del Model</h3>
+<p id="aiModelNote" class="chart-caption" hidden></p>
+<div>
+<span id="lblDirection" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.4rem;">Sentit clínic del biomarcador:</span>
+<div aria-labelledby="lblDirection" class="dir-selector" role="group">
+<button class="dir-btn active-high" id="btnDirHigher" type="button">
+<span id="dirHigherTitle" style="font-size: 0.76rem; font-weight: 800;">Valor Alt → Malalt</span>
+<span id="dirHigherSub" style="font-size: 0.68rem; color: var(--text-muted);">Ex: Troponina, PCR</span>
+</button>
+<button class="dir-btn" id="btnDirLower" type="button">
+<span id="dirLowerTitle" style="font-size: 0.76rem; font-weight: 800;">Valor Baix → Malalt</span>
+<span id="dirLowerSub" style="font-size: 0.68rem; color: var(--text-muted);">Ex: Plaquetes, Hb</span>
+</button>
+</div>
+</div>
+<div class="pop-duo">
+<div class="pop-card-h">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong id="lblPopHealthy" style="font-size: 0.74rem; color: #134e4a;">Població SANA</strong>
+<span class="has-tooltip" style="font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 0.3rem; background: #ccfbf1; color: #115e59; cursor: help;">
+<span id="tagControl">Control</span>
+<span class="tooltip-box" id="tooltipControl">Individus sense la malaltia confirmats pel patró de referència (Gold Standard).</span>
+</span>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 0.2rem;">
+<span id="lblMeanH">Mitjana (μS)</span>
+<strong id="meanHDisplay" style="font-family: var(--font-mono);">38.0</strong>
+</div>
+<div class="slider-row">
+<input id="meanHSlider" max="90" min="10" step="0.5" type="range" value="38"/>
+<input class="num-input" id="meanHInput" max="90" min="10" step="0.5" type="number" value="38"/>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 0.2rem;">
+<span id="lblStdH">Dispersió (σS)</span>
+<strong id="stdHDisplay" style="font-family: var(--font-mono);">8.0</strong>
+</div>
+<div class="slider-row">
+<input id="stdHSlider" max="25" min="3" step="0.5" type="range" value="8"/>
+<input class="num-input" id="stdHInput" max="25" min="3" step="0.5" type="number" value="8"/>
+</div>
+</div>
+</div>
+<div class="pop-card-d">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong id="lblPopDiseased" style="font-size: 0.74rem; color: #78350f;">Població MALALTA</strong>
+<span class="has-tooltip" style="font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 0.3rem; background: #fef3c7; color: #92400e; cursor: help;">
+<span id="tagCases">Casos</span>
+<span class="tooltip-box" id="tooltipCases">Individus amb la patologia confirmada pel patró de referència (Gold Standard).</span>
+</span>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 0.2rem;">
+<span id="lblMeanD">Mitjana (μM)</span>
+<strong id="meanDDisplay" style="font-family: var(--font-mono);">62.0</strong>
+</div>
+<div class="slider-row">
+<input id="meanDSlider" max="90" min="10" step="0.5" type="range" value="62"/>
+<input class="num-input" id="meanDInput" max="90" min="10" step="0.5" type="number" value="62"/>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 0.2rem;">
+<span id="lblStdD">Dispersió (σM)</span>
+<strong id="stdDDisplay" style="font-family: var(--font-mono);">8.0</strong>
+</div>
+<div class="slider-row">
+<input id="stdDSlider" max="25" min="3" step="0.5" type="range" value="8"/>
+<input class="num-input" id="stdDInput" max="25" min="3" step="0.5" type="number" value="8"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="card card-pad result-card" id="matrixPanel" style="display:flex;flex-direction:column;">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span class="section-eyebrow" id="matrixTitle">Matriu de Confusió (N = 1.000)</span>
+<span id="matrixCohort" style="font-size: 0.68rem; font-weight: 700; background: var(--bg-subtle); padding: 0.15rem 0.5rem; border-radius: 999px; color: var(--text-secondary);">Prevalença activa</span>
+</div>
+<table aria-describedby="matrixNote" aria-labelledby="matrixTitle" class="matrix-table">
+<thead><tr><td></td><th class="matrix-hdr" id="colHeaderDiseased" scope="col">Malalt real</th><th class="matrix-hdr" id="colHeaderHealthy" scope="col">Sense malaltia</th></tr></thead>
+<tbody><tr><th class="matrix-hdr" id="rowHeaderPositive" scope="row">Test +</th><td class="matrix-cell cell-vp"><span aria-hidden="true" class="outcome-swatch pattern-vp" style="background-color:#f59e0b"></span><span class="matrix-abbrev" data-abbrev="VP">VP</span><span class="cell-num" id="matrixVP">--</span><span class="cell-pct" id="matrixVPPct">--%</span></td><td class="matrix-cell cell-fp"><span aria-hidden="true" class="outcome-swatch pattern-fp" style="background-color:#f43f5e"></span><span class="matrix-abbrev" data-abbrev="FP">FP</span><span class="cell-num" id="matrixFP">--</span><span class="cell-pct" id="matrixFPPct">--%</span></td></tr><tr><th class="matrix-hdr" id="rowHeaderNegative" scope="row">Test −</th><td class="matrix-cell cell-fn"><span aria-hidden="true" class="outcome-swatch pattern-fn" style="background-color:#6366f1"></span><span class="matrix-abbrev" data-abbrev="FN">FN</span><span class="cell-num" id="matrixFN">--</span><span class="cell-pct" id="matrixFNPct">--%</span></td><td class="matrix-cell cell-vn"><span aria-hidden="true" class="outcome-swatch pattern-vn" style="background-color:#14b8a6"></span><span class="matrix-abbrev" data-abbrev="VN">VN</span><span class="cell-num" id="matrixVN">--</span><span class="cell-pct" id="matrixVNPct">--%</span></td></tr></tbody></table>
+<details class="help-details"><summary id="matrixDetailsTitle">Denominadors i arrodoniment</summary><p class="explanation-note" id="matrixNote"></p></details>
+<div class="icon-array-box">
+<div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-muted);">
+<span id="lblIconArray">1 quadre = 10 persones; les fraccions de color preserven els recomptes de la taula.</span>
+<span class="has-tooltip" id="lblAccuracyInline" style="cursor: help; font-weight: 700; color: var(--text-main); text-decoration: underline dotted;">
+<span id="lblAccuracy">Exactitud:</span> <span id="accuracyVal">--%</span>
+<span class="tooltip-box" id="lblAccuracyDesc">(VP + VN) / Total. Molt sensible a la prevalença (paradoxa d'exactitud).</span>
+</span>
+</div>
+<div aria-hidden="true" class="dot-matrix" id="cohortDotGrid"></div>
+</div>
+</div>
+</div>
+<div class="card card-pad result-card" id="rocPanel" style="display: flex; flex-direction: column; justify-content: flex-start; gap: 0.65rem;">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span class="section-eyebrow" id="rocTitle">Corba ROC &amp; Predicció</span>
+
+</div>
+<p class="sr-only" id="rocSummary"></p>
+<div class="roc-split">
+<div class="roc-stage"><strong class="chart-caption" id="rocChartName">ROC</strong>
+<canvas aria-describedby="rocSummary aucNote" aria-labelledby="rocChartName" id="rocCanvas" role="img"></canvas><span class="plot-area" id="rocAucText"></span>
+</div>
+<div class="roc-stage"><strong class="chart-caption" id="prTitle"></strong><canvas id="prCanvas" role="img" aria-labelledby="prTitle" aria-describedby="prSummary prNote prAucText"></canvas><span class="plot-area" id="prAucText"></span></div>
+</div>
+
+<p id="prSummary" class="chart-caption"></p><p id="prNote" class="chart-caption"></p>
+<details class="help-details"><summary id="aucDetailsTitle">Com interpretar l’AUC</summary><div class="auc-ref-box">
+<div class="auc-ref-title">
+<span id="lblAucTableTitle">Escala de Capacitat Discriminatòria (AUC)</span>
+<span id="lblAucTableActiveHint" style="font-weight: 600; color: var(--accent-primary);">Tram actiu ressaltat</span>
+</div>
+<table aria-label="AUC Interpretation Thresholds" class="auc-mini-table">
+<tbody>
+<tr id="aucTierReverse"><td class="mono-col">&lt;0.50</td><td id="lblTierReverseName"></td><td id="lblTierReverseDesc"></td></tr>
+<tr id="aucTierExc">
+<td class="mono-col">0.90 – 1.00</td>
+<td id="lblTierExcName">Excel·lent</td>
+<td id="lblTierExcDesc" style="color: var(--text-muted);">Alta separació diagnòstica</td>
+</tr>
+<tr id="aucTierGood">
+<td class="mono-col">0.80–&lt;0.90</td>
+<td id="lblTierGoodName">Bo</td>
+<td id="lblTierGoodDesc" style="color: var(--text-muted);">Útil en pràctica clínica</td>
+</tr>
+<tr id="aucTierFair">
+<td class="mono-col">0.70–&lt;0.80</td>
+<td id="lblTierFairName">Acceptable / Regular</td>
+<td id="lblTierFairDesc" style="color: var(--text-muted);">Discriminació moderada</td>
+</tr>
+<tr id="aucTierPoor">
+<td class="mono-col">0.50–&lt;0.70</td>
+<td id="lblTierPoorName">Deficient / Pobre</td>
+<td id="lblTierPoorDesc" style="color: var(--text-muted);">0.50 = Atzar pur (moneda)</td>
+</tr>
+</tbody>
+</table>
+<p class="explanation-note" id="aucNote"></p>
+</div></details>
+</div>
+<section aria-labelledby="riskTitle" class="sim-probabilities" id="interpretationPanel">
+<span class="step-label" id="stepInterpret"></span><h3 id="riskTitle"></h3><p class="risk-hint" id="riskHint"></p>
+<div class="risk-grid"><div class="risk-card"><dl><dt id="riskBeforeLabel"></dt><dd id="riskBeforeValue">—</dd></dl><div aria-hidden="true" class="risk-track"><span id="riskBeforeBar"></span></div><small id="riskBeforeHint"></small></div><div class="risk-card"><dl><dt id="riskPositiveLabel"></dt><dd id="riskPositiveValue">—</dd></dl><div aria-hidden="true" class="risk-track"><span id="riskPositiveBar"></span></div><small id="riskPositiveHint"></small></div><div class="risk-card"><dl><dt id="riskNegativeLabel"></dt><dd id="riskNegativeValue">—</dd></dl><div aria-hidden="true" class="risk-track"><span id="riskNegativeBar"></span></div><small id="riskNegativeHint"></small></div></div><p aria-atomic="true" aria-live="polite" class="risk-context" id="liveClinicalNarrative"></p>
+<div class="probability-footer"><button class="btn-link" id="btnReadMoreTheory" onclick="openHandbookSection('sec-predictive')" type="button"></button></div>
+<div>
+<div class="prediction-metrics" style="display: flex; gap: 0.42rem;">
+<div class="metric-pill has-tooltip" style="cursor: help;">
+<span id="lblVPP" style="font-weight: 600; color: var(--text-secondary); text-decoration: underline dotted;">VPP (Pred. +)</span>
+<strong id="vppVal" style="font-family: var(--font-mono); font-size: 0.85rem;">--%</strong>
+<span class="tooltip-box" id="lblVPPDesc">Probabilitat real de patir la malaltia si el resultat del test és positiu.</span>
+</div>
+<div class="metric-pill has-tooltip" style="cursor: help;">
+<span id="lblVPN" style="font-weight: 600; color: var(--text-secondary); text-decoration: underline dotted;">VPN (Pred. -)</span>
+<strong id="vpnVal" style="font-family: var(--font-mono); font-size: 0.85rem;">--%</strong>
+<span class="tooltip-box" id="lblVPNDesc">Probabilitat real d'estar sa si el resultat del test és negatiu.</span>
+</div>
+<div class="metric-pill has-tooltip" style="cursor: help; background: var(--accent-primary-soft); border-color: var(--accent-primary-border);">
+<span id="lblYouden" style="font-weight: 700; color: #1e40af; text-decoration: underline dotted;">Youden (J)</span>
+<strong id="youdenVal" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-primary);">--</strong>
+<span class="tooltip-box" id="lblYoudenDesc">J(c) = Sens − FPR: distància vertical amb signe a la diagonal en el llindar actual. Pot ser negatiu. max J optimitza l’exactitud equilibrada, no el benefici clínic.</span>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+<div class="metric-pill has-tooltip" style="cursor: help; background: #ecfdf5; border-color: #a7f3d0;">
+<span id="lblLRPlus" style="font-weight: 700; color: #065f46; text-decoration: underline dotted;">RV+ (LR+)</span>
+<strong id="lrPlusVal" style="font-family: var(--font-mono); color: #047857;">--</strong>
+<span class="tooltip-box" id="lblLRPlusDesc">Sens / FPR. Multiplica les odds prèvies després d’un positiu; &gt;10 indica un canvi gran, però no garanteix confirmació.</span>
+</div>
+<div class="metric-pill has-tooltip" style="cursor: help; background: #fffbeb; border-color: #fde68a;">
+<span id="lblLRMinus" style="font-weight: 700; color: #92400e; text-decoration: underline dotted;">RV- (LR-)</span>
+<strong id="lrMinusVal" style="font-family: var(--font-mono); color: #b45309;">--</strong>
+<span class="tooltip-box" id="lblLRMinusDesc">FNR / Esp. Multiplica les odds prèvies després d’un negatiu; &lt;0,1 indica un canvi gran, però no garanteix exclusió.</span>
+</div>
+</div>
+</section>
+<section id="sequencePanel" class="card card-pad">
+<details class="sequence" id="sequence">
+  <summary id="seqTitle"></summary>
+  <div class="seq-body">
+    <div class="seq-fields" id="seqManual">
+      <div class="seq-mode"><label for="seqRelation" id="seqRelationLabel"></label>
+        <select id="seqRelation" aria-describedby="seqAssumption">
+          <option value="independent" id="seqIndependentOption"></option>
+          <option value="partial" id="seqPartial"></option>
+          <option value="duplicate" id="seqDuplicate"></option>
+        </select>
+      </div>
+      <div class="seq-mode"><label for="seqMode" id="seqModeLabel"></label>
+        <select id="seqMode">
+          <option value="custom" id="seqCustom"></option>
+          <option value="same" id="seqSame"></option>
+        </select>
+      </div>
+      <div><label id="seqSensLabel" for="seqSens"></label>
+        <input id="seqSens" type="number" min="0" max="100" step="any" value="95" required aria-describedby="seqError"/>
+      </div>
+      <div><label id="seqSpecLabel" for="seqSpec"></label>
+        <input id="seqSpec" type="number" min="0" max="100" step="any" value="95" required aria-describedby="seqError"/>
+      </div>
+    </div>
+    <div class="seq-fields seq-branches" id="seqBranches" hidden>
+      <fieldset>
+        <legend id="seqAfterPos"></legend>
+        <div class="seq-fields">
+          <div><label id="seqPosSensLabel" for="seqPosSens"></label>
+            <input id="seqPosSens" type="number" min="0" max="100" step="any" required aria-describedby="seqError"/>
+          </div>
+          <div><label id="seqPosSpecLabel" for="seqPosSpec"></label>
+            <input id="seqPosSpec" type="number" min="0" max="100" step="any" required aria-describedby="seqError"/>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="seqAfterNeg"></legend>
+        <div class="seq-fields">
+          <div><label id="seqNegSensLabel" for="seqNegSens"></label>
+            <input id="seqNegSens" type="number" min="0" max="100" step="any" required aria-describedby="seqError"/>
+          </div>
+          <div><label id="seqNegSpecLabel" for="seqNegSpec"></label>
+            <input id="seqNegSpec" type="number" min="0" max="100" step="any" required aria-describedby="seqError"/>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <p id="seqError" role="alert" hidden></p>
+    <p id="seqRates" hidden></p>
+    <p id="seqAssumption" aria-live="polite"></p>
+    <div class="seq-notes">
+      <button class="btn-link" id="seqTheory" type="button" aria-controls="view-theory"></button>
+      <button class="btn-link" id="seqIdentity" type="button" aria-controls="view-theory"></button>
+      <button class="btn-link" id="seqBiopsy" type="button" aria-controls="view-theory"></button>
+    </div>
+  </div>
+</details>
+<button type="button" class="btn-link" id="sampleOpen" aria-controls="view-samples"></button>
+<button id="resetSecond" type="button" class="btn-link"></button></section>
+ </div>
+ <div class="extras">
+  <div class="tool-choices">
+<button class="btn-primary" id="btnOptimizeYouden" type="button">Màxim J aproximat (5–95)</button>
+<button class="btn-link" id="toggleHelp" aria-expanded="false" aria-controls="parameterHelp"></button>
+  </div>
+  <span id="syntheticBadge"></span>
+ </div>
+ <div id="parameterHelp" hidden>
+<p id="lblThresholdHelp" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.35rem;">Cerca de J en [5, 95], pas 0,1. Pondera igual les taxes d’error de cada grup; no incorpora prevalença ni costos clínics.</p>
+<p id="lblPrevHelp" style="font-size: 0.69rem; color: var(--text-muted); margin-top: 0.35rem;">Canvia només la proporció de casos: mantenim fixes les distribucions i el llindar. En altres poblacions clíniques també poden canviar Sens i Esp.</p>
+</div></div>
+<section id="view-samples" aria-labelledby="tabSamplesTitle" tabindex="-1" hidden>
+<div class="container" id="samplePanel">
+  <header class="sample-heading">
+    <div><h2 id="sampleLabel"></h2><p id="sampleIntro"></p></div>
+    <div class="sample-actions">
+      <button id="sampleCopy" type="button" class="sample-action"></button>
+      <button id="sampleReset" type="button" class="sample-action"></button>
+    </div>
+  </header>
+  <div class="sample-grid">
+    <div class="sample-column">
+      <section class="sample-block" aria-labelledby="sampleSettingsTitle">
+        <h3 id="sampleSettingsTitle"></h3>
+        <p id="sampleOriginNote" role="status"></p>
+        <div class="sample-fields sample-base">
+          <div><label for="sampleP" id="samplePLabel"></label><input id="sampleP" type="number" step="any" min="0" max="100" required aria-describedby="sampleFeedback"/></div>
+<div><label for="sampleSens" id="sampleSensLabel"></label><input id="sampleSens" type="number" step="any" min="0" max="100" required aria-describedby="sampleFeedback"/></div>
+<div><label for="sampleSpec" id="sampleSpecLabel"></label><input id="sampleSpec" type="number" step="any" min="0" max="100" required aria-describedby="sampleFeedback"/></div>
+        </div>
+        <div class="sample-fields">
+      <div>
+        <label id="sampleErrorLabel" for="sampleEpsilon"></label>
+        <div class="sample-range">
+          <input type="range" min="0" max="101" step="1" value="41" id="sampleSlider" aria-labelledby="sampleErrorLabel" aria-describedby="sampleFrequency"/>
+          <input type="number" min="0" max="100" step="any" value="0.1" required id="sampleEpsilon" aria-describedby="sampleFrequency sampleFeedback"/>
+        </div>
+        <small id="sampleFrequency"></small>
+      </div>
+      <div>
+        <label id="sampleOriginLabel" for="sampleOrigin"></label>
+        <select id="sampleOrigin"><option id="sampleSamePool" value="same"></option><option id="sampleOtherPool" value="other"></option></select>
+        <small id="sampleLinked"></small>
+        <div id="sampleCustom" hidden>
+          <label id="sampleQLabel" for="sampleQ"></label>
+          <input type="number" id="sampleQ" min="0" max="100" step="any" value="5" required aria-describedby="sampleFeedback"/>
+        </div>
+      </div>
+    </div>
+    
+        <p role="alert" id="sampleFeedback" hidden></p>
+      </section>
+      <section class="sample-block" aria-labelledby="sampleFirstTitle">
+        <h3 id="sampleFirstTitle"></h3>
+        <table class="sample-table" aria-labelledby="sampleFirstTitle">
+        <thead><tr><th id="sampleFirst" scope="col"></th><th id="sampleAnalytic" scope="col"></th><th id="sampleProcess" scope="col"></th></tr></thead>
+        <tbody>
+          <tr><th id="sampleSe" scope="row"></th><td id="rawSe"></td><td id="effSe"></td></tr>
+          <tr><th id="sampleSp" scope="row"></th><td id="rawSp"></td><td id="effSp"></td></tr>
+          <tr><th id="samplePPV" scope="row"></th><td id="rawPPV"></td><td id="effPPV"></td></tr>
+          <tr><th id="sampleNPV" scope="row"></th><td id="rawNPV"></td><td id="effNPV"></td></tr>
+        </tbody>
+      </table>
+      
+        <details id="sampleMatrix">
+          <summary id="sampleMatrixTitle"></summary>
+          <table class="sample-table" aria-labelledby="sampleMatrixTitle">
+            <thead><tr><th id="sampleResult" scope="col"></th><th id="sampleCases" scope="col"></th><th id="sampleControls" scope="col"></th></tr></thead>
+            <tbody><tr><th id="samplePositive" scope="row"></th><td id="sampleVP"></td><td id="sampleFpCount"></td></tr>
+              <tr><th id="sampleNegative" scope="row"></th><td id="sampleFN"></td><td id="sampleVN"></td></tr></tbody>
+          </table>
+          <p id="sampleRound"></p>
+        </details>
+      </section>
+    </div>
+    <div class="sample-column">
+      <section class="sample-block" aria-labelledby="sampleCompareTitle">
+        <fieldset id="sampleCompare">
+        <legend id="sampleCompareTitle"></legend>
+        <p id="sampleHow"></p>
+        <table class="sample-table" aria-describedby="sampleDenominator">
+          <thead><tr><th id="sampleStrategy" scope="col"></th><th id="sampleProbability" scope="col"></th><th id="sampleFP" scope="col"></th></tr></thead>
+          <tbody>
+            <tr><th scope="row" id="sampleOnce"></th><td id="singleRisk"></td><td id="singleFP"></td></tr>
+            <tr><th scope="row"><label for="sampleShared"><input id="sampleShared" type="radio" name="sampleSource" value="shared" checked/><span id="sampleSharedLabel"></span></label></th><td id="sharedRisk"></td><td id="sharedFP"></td></tr>
+            <tr><th scope="row"><label for="sampleIndependent"><input id="sampleIndependent" type="radio" name="sampleSource" value="independent"/><span id="sampleIndependentLabel"></span></label></th><td id="independentRisk"></td><td id="independentFP"></td></tr>
+            <tr><th scope="row"><label for="sampleVerified"><input id="sampleVerified" type="radio" name="sampleSource" value="verified"/><span id="sampleVerifiedLabel"></span></label></th><td id="verifiedRisk"></td><td id="verifiedFP"></td></tr>
+          </tbody>
+        </table>
+        <p id="sampleDenominator"></p>
+      </fieldset>
+      
+      </section>
+      <section class="sample-block" aria-labelledby="sampleCaption">
+        <h3 id="sampleCaption"></h3>
+        <p id="sampleAssumption"></p>
+        <table class="sample-table sample-pairs" aria-labelledby="sampleCaption" aria-describedby="sampleFoot">
+          <thead><tr><th id="sampleTest1" scope="col"></th><th id="sampleTest2P" scope="col"></th><th id="sampleTest2N" scope="col"></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span id="samplePos"></span><small id="samplePriorP"></small></th><td id="samplePP"></td><td id="samplePN"></td></tr>
+            <tr><th scope="row"><span id="sampleNeg"></span><small id="samplePriorN"></small></th><td id="sampleNP"></td><td id="sampleNN"></td></tr>
+          </tbody>
+        </table>
+        <p id="sampleFoot"></p><p class="sr-only" role="status" id="sampleStatus"></p>
+        <div class="seq-notes">
+          <button id="sampleGuide" class="btn-link" type="button" aria-controls="view-theory"></button>
+          <button id="sampleCalculation" class="btn-link" type="button" aria-controls="view-theory"></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</section></main>
+<!--guide-->
+<!--quiz-->
+<!-- FOOTER -->
+<footer class="app-footer">
+<div class="container footer-bar">
+<div style="display: flex; flex-direction: column; gap: 0.25rem;">
+<div>
+<span id="lblAuthorLine"></span>
+<span id="lblCollabCredit" style="margin-left: 0.35rem;"></span>
+</div>
+<div style="font-size: 0.7rem; color: var(--text-muted);">
+<span id="lblGemini">Desenvolupat amb Google Gemini i Codex</span> •
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/" id="lblLicenseLink" rel="license noopener" style="color: var(--accent-primary); text-decoration: underline;" target="_blank">Llicència CC BY-NC 4.0</a> •
+          <a href="#" id="btnFooterIssues" rel="noopener" style="color: var(--accent-primary); text-decoration: underline;" target="_blank">GitHub Issues</a>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 0.65rem;">
+<span class="offline-pill">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="lblOfflineFooter">Funciona 100% sense connexió a Internet</span>
+</span>
+</div>
+</div>
+</footer>
+<script>
+/* scripts */
+</script>
+</body></html>

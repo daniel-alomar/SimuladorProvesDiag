@@ -1,0 +1,321 @@
+
+<section class="guide-part" aria-labelledby="guide-part-start">
+<h3 id="guide-part-start">Introducción</h3>
+<section aria-labelledby="sec-audience-heading" class="theory-section" id="sec-audience" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-audience-heading">Antes de empezar: a quién se dirige y cómo utilizarlo</h4>
+<p class="chapter-lead">Una herramienta abierta a cualquier persona que quiera entender cómo una prueba aporta información y por qué también puede equivocarse.</p>
+<h5 class="guide-subheading">¿A quién se dirige?</h5>
+<p>El simulador está pensado principalmente para estudiantes de <strong>biomedicina y bioestadística</strong>, así como de medicina, enfermería, farmacia, biología, epidemiología y otras ciencias de la salud. Puede ayudar a docentes, profesionales en formación y personas que quieran reforzar su comprensión de las pruebas diagnósticas.</p>
+<p>No hace falta una titulación sanitaria ni dominar las fórmulas. También se dirige a cualquier persona interesada en entender los falsos positivos y negativos, por qué un resultado no es una certeza y cómo influye la frecuencia de una enfermedad en la interpretación de una prueba.</p>
+<h5 class="guide-subheading">¿Qué puedes aprender?</h5><ul class="concept-list"><li>Relacionar el umbral con la sensibilidad, la especificidad y los dos tipos de error.</li><li>Distinguir la probabilidad de un resultado en personas con o sin enfermedad de la probabilidad de enfermedad después de un resultado.</li><li>Entender la matriz de confusión, los valores predictivos, las razones de verosimilitud y las curvas ROC.</li><li>Observar cómo la prevalencia cambia el significado de un positivo o negativo aunque el rendimiento condicional de la prueba se mantenga fijo.</li></ul>
+<h5 class="guide-subheading">¿Cuándo y cómo utilizarlo?</h5><ul class="concept-list"><li><strong>En clase:</strong> proyecta un escenario, pregunta qué ocurrirá al mover el umbral y contrasta las predicciones con las curvas y los recuentos.</li><li><strong>En seminarios y prácticas:</strong> compara escenarios en grupos pequeños y explica qué tipo de error aumenta o disminuye y por qué.</li><li><strong>En estudio autónomo:</strong> sigue el manual, prueba los experimentos guiados y utiliza los casos de autoevaluación para comprobar lo aprendido.</li><li><strong>En formación y divulgación:</strong> ilustra el cribado de enfermedades poco frecuentes o explica por qué los resultados necesitan contexto.</li></ul>
+<h5 class="guide-subheading">Un recorrido sencillo para empezar</h5><ol class="reading-steps"><li>Elige un escenario en la guía y lee la pregunta que plantea. Ábrelo en el simulador.</li><li>Predice qué cambiará y modifica una sola variable cada vez.</li><li>Observa las curvas, los cuatro recuentos y la probabilidad de enfermedad antes y después de la prueba.</li><li>Explica el resultado con tus palabras y consulta el capítulo correspondiente.</li></ol>
+<p>En el simulador, elige una vista según lo que quieras examinar: el resumen, la matriz, las curvas, la probabilidad o las distribuciones. Los modos de pruebas secuenciales e identificación de muestras tienen ajustes propios.</p>
+<h5 class="guide-subheading">Alcance y límites</h5>
+<p>Es un <strong>simulador educativo</strong> con datos sintéticos y unidades arbitrarias. Los escenarios contextualizan conceptos; no reproducen necesariamente el rendimiento de una prueba comercial ni los umbrales de un laboratorio. No está diseñado para interpretar una analítica personal, validar una prueba ni tomar decisiones asistenciales. La aplicación clínica requiere datos validados, un patrón de referencia adecuado y el contexto de cada paciente.</p>
+<p>Se abre en el navegador sin instalar programas ni crear una cuenta, y funciona sin conexión una vez que tienes el archivo. Las referencias externas requieren Internet. Puedes explorarlo con ratón o teclado y consultarlo en catalán, castellano o inglés. Para reutilizarlo o adaptarlo, consulta la licencia CC BY-NC 4.0 de los créditos.</p>
+</section>
+<section aria-labelledby="sec-scenarios-heading" class="theory-section" id="sec-scenarios" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-scenarios-heading">Guía de escenarios</h4>
+<p class="chapter-lead">Once puntos de partida para explorar una misma pregunta: ¿qué aporta el resultado de un test? Abre una ficha, anticipa qué ocurrirá y compruébalo en el simulador.</p>
+<p>Todos los escenarios son sintéticos. Los nombres clínicos contextualizan el modelo; no son valores de referencia ni protocolos asistenciales. Los escenarios del 1 al 10 cargan los valores iniciales en el simulador. El escenario 11 solo restablece los valores del modo «Identificación de muestras» del simulador.</p><div class="scenario-catalog">
+<details class="scenario-entry"><summary><strong id="guide-troponin">1. Troponina (Marcador elevado)</strong><span>¿Qué cambia al subir el punto de corte?</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Un marcador elevado ilustra un test en el que los valores altos se clasifican como positivos. Las poblaciones se solapan aunque sus medias sean distintas.</p>
+<p><strong>Pruébalo.</strong> Sube el umbral: disminuyen los falsos positivos y los casos detectados. Después bájalo y explica qué error aumenta.</p>
+<p><strong>Ten en cuenta.</strong> «Troponina» aporta contexto; los valores y el umbral no representan una prueba clínica real.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="troponin">Prevalencia inicial: <!--prev:troponin-->%</span><button aria-describedby="guide-troponin" class="btn-primary" data-load-scenario="troponin" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-platelets">2. Plaquetas (Marcador disminuido)</strong><span>¿Y si los valores bajos indican un positivo?</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> El sentido se invierte: se clasifican como positivos los valores inferiores al umbral. Positivo no siempre significa valor alto.</p>
+<p><strong>Pruébalo.</strong> Sube el umbral y compara la sensibilidad con el escenario 1. Localiza los positivos a cada lado del corte.</p>
+<p><strong>Ten en cuenta.</strong> La clasificación corresponde a la enfermedad de interés del modelo. Un recuento bajo de plaquetas no identifica por sí solo una causa concreta.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="platelets">Prevalencia inicial: <!--prev:platelets-->%</span><button aria-describedby="guide-platelets" class="btn-primary" data-load-scenario="platelets" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-highSeparation">3. Test excelente (Alta separación)</strong><span>¿Qué permite una gran separación?</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Las distribuciones son estrechas y están alejadas. Con poco solapamiento, muchos umbrales producen pocos errores.</p>
+<p><strong>Pruébalo.</strong> Mueve el umbral entre ambas poblaciones y después hacia una cola. Una AUROC alta no hace que todos los umbrales sean igual de útiles.</p>
+<p><strong>Ten en cuenta.</strong> Es un extremo docente. La discriminación no demuestra calibración ni beneficio clínico.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="highSeparation">Prevalencia inicial: <!--prev:highSeparation-->%</span><button aria-describedby="guide-highSeparation" class="btn-primary" data-load-scenario="highSeparation" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-highOverlap">4. Test débil (Gran solapamiento)</strong><span>Cuando las poblaciones casi se superponen</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Las medias están próximas en relación con la dispersión. Muchos valores son compatibles con ambas clases.</p>
+<p><strong>Pruébalo.</strong> Busca sensibilidad alta y observa los falsos positivos. Compara ROC y PR con el escenario 3.</p>
+<p><strong>Ten en cuenta.</strong> Mover el umbral no elimina el solapamiento ni crea información que el marcador no contiene.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="highOverlap">Prevalencia inicial: <!--prev:highOverlap-->%</span><button aria-describedby="guide-highOverlap" class="btn-primary" data-load-scenario="highOverlap" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-unequalVariance">5. Varianzas desiguales (σ<sub>E</sub> &gt; σ<sub>S</sub>)</strong><span>Una población más dispersa que la otra</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Los casos tienen mayor dispersión que los controles. Las colas y el equilibrio entre errores dejan de ser simétricos.</p>
+<p><strong>Pruébalo.</strong> Modifica solo la desviación de los casos. Observa las colas y compara el umbral de máximo J antes y después.</p>
+<p><strong>Ten en cuenta.</strong> La búsqueda de J optimiza un único corte dentro del rango disponible; no incorpora costes ni reglas con dos cortes.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="unequalVariance">Prevalencia inicial: <!--prev:unequalVariance-->%</span><button aria-describedby="guide-unequalVariance" class="btn-primary" data-load-scenario="unequalVariance" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-ruleOutDdimer">6. Cribado / Exclusión (Dímero-D · SnNout)</strong><span>Priorizar la detección de casos</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> El corte inicial favorece la sensibilidad. Una estrategia orientada a omitir pocos casos puede generar más falsas alarmas.</p>
+<p><strong>Pruébalo.</strong> Sube el umbral y observa los falsos negativos y el riesgo tras un negativo. Después aumenta la prevalencia sin mover el corte.</p>
+<p><strong>Ten en cuenta.</strong> El contexto del dímero-D es ilustrativo. Un negativo no excluye automáticamente una enfermedad: importan el riesgo previo y el contexto.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="ruleOutDdimer">Prevalencia inicial: <!--prev:ruleOutDdimer-->%</span><button aria-describedby="guide-ruleOutDdimer" class="btn-primary" data-load-scenario="ruleOutDdimer" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-ruleInOnco">7. Confirmación Oncológica (SpPin)</strong><span>Reducir las falsas alarmas</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> El corte inicial favorece la especificidad, dejando algunos casos sin detectar. Es el contrapunto del escenario anterior.</p>
+<p><strong>Pruébalo.</strong> Baja el umbral y compara los casos recuperados y los falsos positivos añadidos. Reduce la prevalencia y observa el VPP.</p>
+<p><strong>Ten en cuenta.</strong> El nombre oncológico no implica que un positivo confirme un diagnóstico. No se representa un circuito real de confirmación.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="ruleInOnco">Prevalencia inicial: <!--prev:ruleInOnco-->%</span><button aria-describedby="guide-ruleInOnco" class="btn-primary" data-load-scenario="ruleInOnco" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-rareScreening">8. Cribado Enfermedad Rara (Prev. 1%)</strong><span>Cuando la enfermedad afecta al 1%</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Una prueba con buena sensibilidad y especificidad se aplica a una población con muchos más controles que casos. Los falsos positivos pueden pesar mucho entre los positivos.</p>
+<p><strong>Pruébalo.</strong> Aumenta solo la prevalencia del 1% al 20%. Compara matriz, VPP y PR; comprueba que la ROC no cambia.</p>
+<p><strong>Ten en cuenta.</strong> Se mantienen fijas las distribuciones condicionales. En poblaciones reales también puede cambiar el rendimiento de la prueba.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="rareScreening">Prevalencia inicial: <!--prev:rareScreening-->%</span><button aria-describedby="guide-rareScreening" class="btn-primary" data-load-scenario="rareScreening" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-bayes">9. Bayes · sensibilidad y especificidad del 90%</strong><span>Del riesgo previo al riesgo tras un positivo</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> El corte inicial da sensibilidad y especificidad cercanas al 90%, con prevalencia del 20%. El VPP es aproximadamente del 69,2%, no del 90%.</p>
+<p><strong>Pruébalo.</strong> Cambia solo la prevalencia. Compara el riesgo previo y posterior a un positivo y relaciónalo con Bayes.</p>
+<p><strong>Ten en cuenta.</strong> Sensibilidad, especificidad y VPP responden a preguntas distintas.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="bayes">Prevalencia inicial: <!--prev:bayes-->%</span><button aria-describedby="guide-bayes" class="btn-primary" data-load-scenario="bayes" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-radiographyAI">10. IA de radiografías · score y baja prevalencia</strong><span>Un score de IA frente a un patrón binario</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Una IA ficticia asigna scores entre 0 y 1 a radiografías de personas con o sin la enfermedad de interés. Las distribuciones logit-normales permiten formas asimétricas.</p>
+<p><strong>Pruébalo.</strong> Cambia la prevalencia del 1% al 20% y compara AUROC, AUPRC y VPP. Mueve después el umbral: cambia el punto, no las áreas.</p>
+<p><strong>Ten en cuenta.</strong> Un score de 0,8 no implica un riesgo del 80%. μ y σ describen logit(score); las curvas representan personas, no la incertidumbre de una radiografía individual.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="radiographyAI">Prevalencia inicial: <!--prev:radiographyAI-->%</span><button aria-describedby="guide-radiographyAI" class="btn-primary" data-load-scenario="radiographyAI" type="button">Carga este escenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-sampleID">11. Identificación de muestras ↗</strong><span>¿El resultado es de la persona correcta?</span></summary><div class="scenario-body">
+<p><strong>Contexto.</strong> Una prueba genética puede influir en una decisión de cirugía preventiva. Aquí, tener la condición significa ser portador de la variante. Los parámetros son independientes de los del simulador principal.</p>
+<p><strong>Pruébalo.</strong> Con una sensibilidad y una especificidad del 99,9%, simula una muestra mal identificada de cada mil. Compara los falsos positivos por millón al repetir el análisis del mismo material y al realizar una nueva extracción independiente. Después pon ε a cero.</p>
+<p><strong>Recuerda.</strong> La prevalencia de la variante es del 5% en ambas poblaciones. Las tasas de error son hipotéticas y se pueden ajustar en el simulador.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="sampleID">Prevalencia inicial: <!--prev:sampleID-->%</span><button aria-describedby="guide-sampleID" class="btn-primary" data-load-scenario="sampleID" type="button">Abre el escenario 11 en el simulador →</button></div></div></details></div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-foundations">
+<h3 id="guide-part-foundations">Fundamentos de la prueba</h3>
+<section aria-labelledby="sec-intro-heading" class="theory-section" id="sec-intro" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-intro-heading">1. Distribuciones continuas y umbral de decisión</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Cómo se convierte un valor continuo en un resultado positivo o negativo?</p>
+<p>Muchas pruebas de laboratorio miden un biomarcador en una <strong>escala continua</strong>. Los valores de las personas con la enfermedad de interés y los de las personas sin ella pueden solaparse: una misma cifra puede aparecer en ambos grupos. Para estudiar el rendimiento de la prueba, la pertenencia a cada grupo se define mediante un <strong>patrón de referencia</strong>, a menudo denominado <em>gold standard</em>, que también puede tener limitaciones.</p>
+<p>Un <strong>punto de corte o umbral de decisión (c)</strong> transforma ese valor continuo en un resultado positivo o negativo. Al moverlo cambia el equilibrio entre casos detectados, falsas alarmas y casos omitidos. Este umbral de clasificación no determina, por sí solo, si se debe tratar, ingresar o dar de alta a una persona.</p><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="Población sin la enfermedad de interés: X S ∼ N(μ S , σ S 2 )" class="equation" role="math"><span aria-hidden="true">Población sin la enfermedad de interés: X<sub>S</sub> ∼ N(μ<sub>S</sub>, σ<sub>S</sub><sup>2</sup>)</span></div><div aria-label="Población con la enfermedad de interés: X E ∼ N(μ E , σ E 2 )" class="equation" role="math"><span aria-hidden="true">Población con la enfermedad de interés: X<sub>E</sub> ∼ N(μ<sub>E</sub>, σ<sub>E</sub><sup>2</sup>)</span></div></div>
+<p>Aquí representamos los dos grupos con distribuciones normales: μ indica la media y σ, la desviación estándar. Es una simplificación docente; los biomarcadores reales no siempre siguen una distribución normal. Hablamos de <strong>heteroscedasticidad</strong> cuando las varianzas son distintas (σ<sub>E</sub>² ≠ σ<sub>S</sub>²). La dispersión puede variar con la población, la gravedad u otros factores; no tiene por qué ser mayor en el grupo con enfermedad.</p>
+<p class="chapter-lead">La probabilidad es un área bajo la curva. La altura solo indica densidad.</p>
+<h5 class="guide-subheading">Lee el gráfico en tres pasos</h5><ol class="reading-steps"><li>El eje horizontal es el valor del biomarcador. La media μ sitúa el centro de cada población.</li><li>La desviación estándar σ describe la anchura. Una campana más ancha es más baja porque conserva el área total.</li><li>La línea de corte c separa negativos y positivos. El color de cada área combina el resultado del test y el estado real.</li></ol><div class="chapter-body">
+<p>Los ejemplos son sintéticos y usan unidades arbitrarias. «Sin enfermedad» significa sin la enfermedad de interés según el patrón de referencia, no necesariamente sin otras afecciones.</p>
+<p>Cada curva es una densidad condicional: el área completa vale 1. Su altura no es una probabilidad puntual ni un recuento. Las áreas a cada lado del umbral c dan tasas condicionales; multiplicarlas por P o 1 − P da proporciones de la cohorte. La prevalencia no cambia estas curvas si mantenemos fijas las distribuciones.</p>
+<p>Con varianzas desiguales (σ<sub>E</sub> ≠ σ<sub>S</sub>) puede haber más de un cruce. El simulador usa una regla de un solo umbral, que no siempre es la mejor regla posible. La normal tiene soporte en toda la recta; los valores negativos del gráfico son consecuencia del modelo, no concentraciones clínicas validadas.</p></div>
+<p class="source-note"><a href="https://www.bmj.com/content/345/bmj.e3999" rel="noopener" target="_blank">BMJ · Interpreting diagnostic accuracy studies for patient care</a></p>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>En el escenario de la troponina, sube el umbral y señala qué áreas del gráfico ganan peso.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="distributions" data-demo="threshold" type="button">Prueba a mover el umbral <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="cutoff">Practica con preguntas</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-intrinsic-heading" class="theory-section" id="sec-intrinsic" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-intrinsic-heading">2. Sensibilidad, especificidad y polaridad</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Qué proporción de casos detectamos y qué proporción de controles clasificamos bien?</p>
+<p class="chapter-lead">Sensibilidad y especificidad parten del estado real de la persona.</p>
+<p class="chapter-introduction">Para valorar una prueba, primero podemos observar qué ocurre dentro de cada grupo. Entre las personas con la enfermedad de interés, ¿cuántas obtienen un positivo? Entre quienes no la tienen, ¿cuántas obtienen un negativo? La sensibilidad responde a la primera pregunta y la especificidad, a la segunda. Cambiar el umbral modifica este equilibrio; también hay que indicar si la enfermedad se asocia a valores altos o bajos del biomarcador.</p><div aria-label="El denominador es la clave" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>El denominador es la clave</caption><thead><tr><th scope="col">Métrica</th><th scope="col">¿De quién partimos?</th><th scope="col">¿Qué contamos?</th></tr></thead><tbody><tr><th scope="row">Sensibilidad</th><td>Personas con la enfermedad</td><td>VP / (VP + FN)</td></tr><tr><th scope="row">Especificidad</th><td>Personas sin la enfermedad</td><td>VN / (VN + FP)</td></tr><tr><th scope="row">VPP</th><td>Resultados positivos</td><td>VP / (VP + FP)</td></tr><tr><th scope="row">VPN</th><td>Resultados negativos</td><td>VN / (VN + FN)</td></tr></tbody></table></div>
+<p>En sentido alto, bajar c aumenta Sens y disminuye Esp. En sentido bajo, subir c produce ese mismo cambio. La desigualdad forma parte de la definición del test.</p><div class="chapter-body"><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="Sens = P(Test+ ∣ Enfermo)" class="equation" role="math"><span aria-hidden="true">Sens = P(Test+ ∣ Enfermo)</span></div><div aria-label="Esp = P(Test− ∣ Sin enfermedad)" class="equation" role="math"><span aria-hidden="true">Esp = P(Test− ∣ Sin enfermedad)</span></div><div aria-label="FNR = 1 − Sens" class="equation" role="math"><span aria-hidden="true">FNR = 1 − Sens</span></div><div aria-label="FPR = 1 − Esp" class="equation" role="math"><span aria-hidden="true">FPR = 1 − Esp</span></div></div>
+<p>La barra vertical «|» significa «dado que»: la sensibilidad parte de las personas con enfermedad y la especificidad, de las personas sin enfermedad. «Positivo» es el resultado de la regla, no certeza de enfermedad.</p>
+<details class="math-details"><summary>Ver las fórmulas</summary><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="Valores altos = positivo: Sens = 1 − Φ E (c)" class="equation" role="math"><span aria-hidden="true">Valores altos = positivo: Sens = 1 − Φ<sub>E</sub>(c)</span></div><div aria-label="Esp = Φ S (c)" class="equation" role="math"><span aria-hidden="true">Esp = Φ<sub>S</sub>(c)</span></div><div aria-label="Valores bajos = positivo: Sens = Φ E (c)" class="equation" role="math"><span aria-hidden="true">Valores bajos = positivo: Sens = Φ<sub>E</sub>(c)</span></div><div aria-label="Esp = 1 − Φ S (c)" class="equation" role="math"><span aria-hidden="true">Esp = 1 − Φ<sub>S</sub>(c)</span></div></div></details>
+<p>Sens y Esp no dependen de la proporción de casos cuando las distribuciones condicionales y el umbral son fijos. Al cambiar de entorno clínico, la gravedad, las comorbilidades y los diagnósticos alternativos pueden alterarlas: es el efecto de espectro.</p><div class="clinical-pearl">SnNout y SpPin son recordatorios orientativos. Una sensibilidad o especificidad elevada no garantiza exclusión ni confirmación. Hay que combinar ambas mediante las RV y valorar el riesgo posterior y el contexto.</div></div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>Carga el escenario de las plaquetas. Predice cómo cambiará la sensibilidad al subir el umbral y compruébalo.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="distributions" data-demo="polarity" type="button">Explora el marcador de sentido bajo <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="cutoff">Practica con preguntas</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-matrix-heading" class="theory-section" id="sec-matrix" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-matrix-heading">3. Matriz de confusión</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Cómo se traducen las tasas de la prueba en recuentos de personas?</p>
+<p class="chapter-lead">Las filas agrupan los resultados de la prueba y las columnas, el estado según el patrón de referencia. Las cuatro casillas muestran quién queda bien clasificado y dónde se producen los errores.</p>
+<ul class="concept-list"><li><strong>VP:</strong> resultado positivo con enfermedad.</li><li><strong>FP:</strong> resultado positivo sin enfermedad.</li><li><strong>FN:</strong> resultado negativo con enfermedad.</li><li><strong>VN:</strong> resultado negativo sin enfermedad.</li></ul>
+<p>Para una cohorte de tamaño N y prevalencia P, calcula primero los totales de las columnas (N × P y N × (1 − P)). Dentro de la columna con enfermedad, aplica la sensibilidad; dentro de la otra, la especificidad. Las dos casillas restantes se obtienen por diferencia.</p>
+<div aria-label="Ejemplo resuelto: P = 1%, Sens = 93%, Esp = 99%" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>Ejemplo resuelto: P = 1%, Sens = 93%, Esp = 99%</caption><thead><tr><th scope="col">En 1.000 personas</th><th scope="col">Con enfermedad</th><th scope="col">Sin enfermedad</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Test +</th><td>9,3</td><td>9,9</td><td>19,2</td></tr><tr><th scope="row">Test −</th><td>0,7</td><td>980,1</td><td>980,8</td></tr><tr><th scope="row">Total</th><td>10</td><td>990</td><td>1.000</td></tr></tbody></table></div>
+<p class="worked-explanation">En el ejemplo hay 10 personas con enfermedad por cada 1.000. La sensibilidad del 93% da lugar a 9,3 VP y 0,7 FN. De las 990 personas sin enfermedad, la especificidad del 99% da lugar a 980,1 VN y deja 9,9 FP.</p>
+<p>La matriz muestra recuentos esperados redondeados para 1.000 personas, no una muestra aleatoria. Los porcentajes de las celdas tienen denominador 1.000. Las métricas usan probabilidades sin redondear; por eso pueden diferir de los cocientes de la tabla. Cada pictograma representa diez personas y puede contener fracciones de distintos colores.</p>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>Carga el cribado de enfermedad rara. Identifica las cuatro casillas y suma los positivos. Luego sube el umbral y observa qué casillas ganan personas.</p>
+<div class="guide-actions">
+<button type="button" class="demo-button" data-load-scenario="rareScreening" data-guide-focus="matrix">Abre la matriz del cribado</button>
+<button type="button" class="btn-link" data-quiz-topic="matrix">Practica con preguntas</button>
+<button type="button" class="btn-link" data-guide-jump="sec-predictive">¿Cómo interpretamos estos recuentos?</button>
+</div>
+
+</div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-interpretation">
+<h3 id="guide-part-interpretation">Interpretación de resultados</h3>
+<section aria-labelledby="sec-predictive-heading" class="theory-section" id="sec-predictive" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-predictive-heading">4. Prevalencia, valores predictivos y exactitud</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Qué significa un positivo o un negativo cuando cambia la prevalencia?</p>
+<p class="chapter-lead">El VPP y el VPN parten del resultado del test: el denominador ha cambiado.</p>
+<p class="chapter-introduction">Una vez que tenemos un resultado, la pregunta cambia: si la prueba es positiva, ¿qué probabilidad hay de que la persona tenga la enfermedad? Si es negativa, ¿qué probabilidad hay de que no la tenga? Los valores predictivos responden a estas preguntas. Combinan el rendimiento de la prueba con la frecuencia de la enfermedad en la población considerada: una misma prueba puede tener valores predictivos muy distintos en contextos diferentes.</p>
+<p>En el ejemplo del capítulo de la matriz, podemos calcular el VPP dividiendo los positivos con enfermedad entre todos los positivos. <button type="button" class="btn-link" data-guide-jump="sec-matrix">Consulta la matriz del ejemplo</button></p>
+<p class="worked-explanation">Son recuentos esperados sin redondear; los decimales no representan personas observadas. De los 19,2 positivos, solo 9,3 corresponden a enfermedad: VPP = 9,3/19,2 ≈ 48,4%. La baja prevalencia explica que una especificidad del 99% aún genere tantos falsos positivos.</p><div class="chapter-body">
+<details class="math-details"><summary>Ver las fórmulas</summary><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="VPP = (Sens · P) / (Sens · P + FPR · (1 − P))" class="equation" role="math"><span aria-hidden="true">VPP = <span class="math-fraction"><span>Sens · P</span><span>Sens · P + FPR · (1 − P)</span></span></span></div><div aria-label="VPN = (Esp · (1 − P)) / (Esp · (1 − P) + FNR · P)" class="equation" role="math"><span aria-hidden="true">VPN = <span class="math-fraction"><span>Esp · (1 − P)</span><span>Esp · (1 − P) + FNR · P</span></span></span></div><div aria-label="P(Enfermo ∣ Test−) = 1 − VPN" class="equation" role="math"><span aria-hidden="true">P(Enfermo ∣ Test−) = 1 − VPN</span></div><div aria-label="Exactitud = Sens·P + Esp·(1−P)" class="equation" role="math"><span aria-hidden="true">Exactitud = Sens·P + Esp·(1−P)</span></div></div></details>
+<p>En el cribado raro, P=1%, Sens≈93% y Esp≈99%: VPP≈48,4%, con unos 9 VP y 10 FP. Una prueba que siempre dijera «negativo» alcanzaría 99% de exactitud, pero no detectaría a ningún enfermo. Esta es la paradoja de la exactitud.</p>
+<h5 class="guide-subheading">«Un 95% de fiabilidad» no significa un 95% de probabilidad de enfermedad</h5>
+<p><em>Fiabilidad</em> es un término ambiguo: hay que especificar si hablamos de sensibilidad, especificidad o exactitud. Una sensibilidad del 95% significa detectar a 95 de cada 100 personas con la enfermedad; no significa que 95 de cada 100 positivos tengan la enfermedad.</p>
+<p><strong>Ejemplo:</strong> sensibilidad del 95%, especificidad del 95% y prevalencia del 1%. En 10.000 personas esperaríamos 100 casos, con 95 positivos, y 9.900 personas sin enfermedad, con 495 falsos positivos. De los 590 positivos, solo 95 tendrían la enfermedad: <strong>VPP = 95 / 590 ≈ 16,1%</strong>. La exactitud también es del 95% en este ejemplo, pero la probabilidad de enfermedad tras un positivo es mucho menor.</p></div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>En el cribado de enfermedad rara, aumenta la prevalencia del 1% al 20% con el mismo umbral. Compara el VPP y el VPN.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="probability" data-demo="prevalence" type="button">Carga el cribado y cambia P <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="prevalence">Practica con preguntas</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-bayes-heading" class="theory-section" id="sec-bayes" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-bayes-heading">5. Bayes, odds y probabilidad posterior</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Cómo cambia la probabilidad de enfermedad al conocer el resultado?</p>
+<p class="chapter-lead">El resultado modifica el riesgo previo mediante las odds y la razón de verosimilitud.</p>
+<p class="chapter-introduction">Un resultado de laboratorio se interpreta a partir de una probabilidad previa. El teorema de Bayes explica cómo actualizarla con la información de la prueba. Las razones de verosimilitud resumen cuánto favorece cada resultado la presencia o ausencia de enfermedad: multiplican las odds previas, que después se convierten de nuevo en probabilidad. El ejemplo siguiente muestra por qué el mismo resultado no implica el mismo riesgo para todas las personas.</p><div aria-label="La misma prueba: Sens = Esp = 90%; RV+ = 9; RV− = 1/9" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>La misma prueba: Sens = Esp = 90%; RV+ = 9; RV− = 1/9</caption><thead><tr><th scope="col">Riesgo previo</th><th scope="col">Tras un positivo</th><th scope="col">Tras un negativo</th></tr></thead><tbody><tr><th scope="row">5%</th><td>32,14%</td><td>0,58%</td></tr><tr><th scope="row">20%</th><td>69,23%</td><td>2,70%</td></tr><tr><th scope="row">80%</th><td>97,30%</td><td>30,77%</td></tr></tbody></table></div>
+<p>Todas las celdas son probabilidades de enfermedad. Con riesgo previo del 20%, un negativo deja el 2,70% de riesgo; el VPN correspondiente es 97,30%. Con riesgo previo del 80%, el mismo negativo aún deja el 30,77%.</p><div class="chapter-body">
+<details class="math-details"><summary>Ver las fórmulas</summary><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="RV+ = (Sens) / (FPR)" class="equation" role="math"><span aria-hidden="true">RV+ = <span class="math-fraction"><span>Sens</span><span>FPR</span></span></span></div><div aria-label="RV− = (FNR) / (Esp)" class="equation" role="math"><span aria-hidden="true">RV− = <span class="math-fraction"><span>FNR</span><span>Esp</span></span></span></div><div aria-label="Odds pre = (P) / (1 − P)" class="equation" role="math"><span aria-hidden="true">Odds<sub>pre</sub> = <span class="math-fraction"><span>P</span><span>1 − P</span></span></span></div><div aria-label="Odds post = Odds pre × RV" class="equation" role="math"><span aria-hidden="true">Odds<sub>post</sub> = Odds<sub>pre</sub> × RV</span></div><div aria-label="P post = (Oddspost) / (1 + Oddspost)" class="equation" role="math"><span aria-hidden="true">P<sub>post</sub> = <span class="math-fraction"><span>Odds<sub>post</sub></span><span>1 + Odds<sub>post</sub></span></span></span></div></div></details>
+<p>Con P=20% y RV+=9: odds previas=0,25; odds posteriores=2,25; probabilidad posterior=69,2%. Es la relación representada por el nomograma de Fagan. La probabilidad posterior de enfermedad tras un negativo es 1−VPN, no VPN.</p>
+<p>Una RV multiplica las odds, no el porcentaje. Con P=90% y RV−=0,1 aún queda un riesgo posterior del 47,4%. Hay que compararlo con un umbral clínico validado. La prevalencia de la cohorte puede representar el riesgo previo de una persona al azar; la probabilidad previa de un paciente concreto también depende de síntomas y antecedentes.</p>
+<p>El motor conserva las probabilidades calculadas. Si un resultado tiene probabilidad nula, el valor predictivo se muestra como «—»; una RV con numerador positivo y denominador cero se muestra como ∞. Las cifras son propiedades del modelo, sin intervalos de incertidumbre derivados de datos clínicos.</p>
+</div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>En el escenario de Bayes, compara el riesgo después de un negativo con el VPN. Repite la comparación con un riesgo previo del 80%.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="probability" data-demo="bayes" type="button">Reproduce el ejemplo del 20% <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="bayes">Practica con preguntas</button>
+<button type="button" class="btn-link" data-guide-jump="sec-sequence">Continúa con dos pruebas</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-roc-heading" class="theory-section" id="sec-roc" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-roc-heading">6. Curvas ROC y precision–recall</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Qué podemos comparar entre umbrales y qué cambia con la prevalencia?</p>
+<p class="chapter-lead">Mover el umbral cambia el punto de trabajo; cambiar las distribuciones modifica la ROC.</p>
+<h5 class="guide-subheading">Punto, curva y área</h5><ul class="concept-list"><li>Un punto: un umbral concreto. Sus coordenadas son (FPR, Sens).</li><li>Una curva: todos los umbrales de la misma regla y las mismas distribuciones.</li><li>Un área: capacidad de ordenación global según la polaridad. No es el porcentaje de diagnósticos correctos en una cohorte.</li></ul><div class="chapter-body">
+<p>La ROC muestra (FPR, Sens) para todos los umbrales, incluidos los extremos (0,0) y (1,1). El AUC es la probabilidad de que un caso tenga un valor más sospechoso que un control independiente, según la polaridad.</p>
+<details class="math-details"><summary>Ver las fórmulas</summary><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="AUC alto = Φ( (μE−μS) / (√(σE²+σS²)) )" class="equation" role="math"><span aria-hidden="true">AUC<sub>alto</sub> = Φ(<span class="math-fraction"><span>μ<sub>E</sub>−μ<sub>S</sub></span><span>√(σ<sub>E</sub><sup>2</sup>+σ<sub>S</sub><sup>2</sup>)</span></span>)</span></div><div aria-label="AUC bajo = 1 − AUC alto" class="equation" role="math"><span aria-hidden="true">AUC<sub>bajo</sub> = 1 − AUC<sub>alto</sub></span></div><div aria-label="J(c) = Sens(c) − FPR(c)" class="equation" role="math"><span aria-hidden="true">J(c) = Sens(c) − FPR(c)</span></div><div aria-label="Exactitud equilibrada = (Sens + Esp) / (2) = (J + 1) / (2)" class="equation" role="math"><span aria-hidden="true">Exactitud equilibrada = <span class="math-fraction"><span>Sens + Esp</span><span>2</span></span> = <span class="math-fraction"><span>J + 1</span><span>2</span></span></span></div></div></details>
+<p>J(c) es la distancia vertical con signo a la diagonal en el umbral actual. El botón busca un máximo aproximado en [5,95], paso 0,1; no incorpora prevalencia ni costes por paciente. No busca un óptimo fuera de ese intervalo.</p>
+<p>AUC&lt;0,5 indica ordenación inversa global. AUC=0,5 no demuestra que las distribuciones sean iguales: con μ<sub>S</sub>=μ<sub>E</sub>=50, σ<sub>S</sub>=3 y σ<sub>E</sub>=25, la ROC cruza la diagonal y J(55)≈0,373. Los tramos de AUC son descriptivos y no determinan utilidad clínica.</p></div>
+<h5 class="guide-subheading">Precision–recall: ¿qué aporta cuando hay pocos casos?</h5>
+<p>La ROC relaciona sensibilidad y tasa de falsos positivos. La PR relaciona <strong>sensibilidad (recall)</strong> y <strong>VPP (precision)</strong>: cuántos casos detectamos y cuántos positivos son casos reales. Precision no significa exactitud global.</p>
+<p>Con baja prevalencia, una pequeña tasa de falsos positivos puede producir muchas falsas alarmas. Una AUROC alta puede coexistir con un VPP modesto. Con distribuciones condicionales fijas, cambiar la prevalencia conserva la ROC pero modifica la PR. La línea horizontal PR es la prevalencia: el nivel esperado sin discriminación.</p>
+<p><strong>Pruébalo:</strong> carga el escenario 10 y cambia la prevalencia del 1% al 20%. Compara AUROC, AUPRC y VPP. Mueve después solo el umbral: cambia el punto, pero las áreas permanecen iguales. La AUPRC resume todos los umbrales; no sustituye los resultados del umbral elegido ni los costes de los errores.</p><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="Precision(c) = (P · Sens(c)) / (P · Sens(c) + (1 − P) · FPR(c))" class="equation" role="math"><span aria-hidden="true">Precision(c) = <span class="math-fraction"><span>P · Sens(c)</span><span>P · Sens(c) + (1 − P) · FPR(c)</span></span></span></div><div aria-label="AUPRC = integral de 0 a 1 de Precision(r) respecto de r." class="equation" role="math"><span aria-hidden="true">AUPRC = <span class="math-integral"><span>1</span><span>∫</span><span>0</span></span> Precision(r) dr</span></div></div>
+<p>Se integra el modelo continuo con Simpson (4.096 intervalos entre ±10 desviaciones estándar de los casos). No es la average precision de una muestra. No se inventa un VPP cuando no hay positivos predichos. Las áreas PR de poblaciones con distinta prevalencia no son directamente comparables como medida de discriminación.</p>
+<h5 class="guide-subheading">Patrón binario y score continuo: el ejemplo de la IA</h5>
+<p>El modelo ya compara un valor continuo con un patrón binario: enfermedad ausente o presente. Una IA de radiografías puede dar un score que se convierte en positivo o negativo mediante un umbral.</p>
+<p>El escenario 10 usa <strong>distribuciones logit-normales</strong>: Z = logit(score) sigue una normal distinta en cada clase. Score = 1/(1+exp(−Z)) está entre 0 y 1 y puede tener una distribución asimétrica. μ y σ describen Z. La transformación creciente conserva el orden, las curvas ROC y PR y los recuentos al umbral equivalente.</p>
+<p>Es un ejemplo sintético, no una validación clínica. Un score de 0,8 no garantiza un riesgo del 80%: requiere calibración y validación en la población de uso. Se representan scores entre personas de cada clase, no una distribución de incertidumbre para una radiografía individual.</p>
+<p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432" rel="noopener" target="_blank">Saito &amp; Rehmsmeier (2015), PLOS ONE · Precision–recall and ROC</a></p>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>Prueba la ROC con varianzas desiguales. Después carga el escenario de IA y compara la curva PR con prevalencias del 1% y del 20%.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="curves" data-demo="crossing" type="button">Prueba una ROC que cruza la diagonal <span aria-hidden="true">↗</span></button>
+<button type="button" class="demo-button" data-load-scenario="radiographyAI" data-guide-focus="curves">Abre el escenario de IA</button>
+<button type="button" class="btn-link" data-quiz-topic="roc">Practica con preguntas</button>
+</div>
+
+</div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-application">
+<h3 id="guide-part-application">Aplicaciones</h3>
+<section aria-labelledby="sec-sequence-heading" class="theory-section" id="sec-sequence" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-sequence-heading">7. Pruebas secuenciales</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Cuánta información nueva aporta una segunda prueba?</p>
+<p class="chapter-lead">El segundo resultado actualiza el riesgo que ha dejado el primero. El peso de esta actualización depende de cómo se relacionen los errores.</p>
+<div class="chapter-body">
+<h5 class="guide-subheading" id="seqExample" tabindex="-1">¿Qué aporta una segunda prueba?</h5>
+<p><strong>El rendimiento y la independencia responden a preguntas distintas.</strong></p>
+<p><strong>Rendimiento.</strong> De cada 100 personas con enfermedad, ¿cuántas dan positivo? De cada 100 sin enfermedad, ¿cuántas dan negativo? Dos pruebas con las mismas tasas de acierto pueden equivocarse en personas distintas.</p>
+<p><strong>Independencia condicional.</strong> Imagina a 100 personas sin la enfermedad que han dado un falso positivo en la primera prueba. Si la segunda tiene una especificidad del 95% y es independiente dentro de ese grupo, esperaríamos unos 5 nuevos positivos entre esas 100 personas. Si siempre copia el primer resultado, las 100 volverán a dar positivo. Hay que hacer la misma comprobación entre quienes tienen la enfermedad.</p>
+<p>Continuamos el ejemplo del capítulo 4: riesgo previo del 1% y dos pruebas con sensibilidad y especificidad del 95%. <strong>Si los resultados son condicionalmente independientes dado el estado de enfermedad</strong>, tanto entre personas con enfermedad como entre quienes no la tienen, cada positivo multiplica las odds por 19.</p><div aria-label="Ejemplo de dos pruebas positivas" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>Ejemplo teórico: dos positivos con independencia condicional</caption><thead><tr><th scope="col">Información disponible</th><th scope="col">Probabilidad de enfermedad</th></tr></thead><tbody><tr><th scope="row">Antes de las pruebas</th><td>1%</td></tr><tr><th scope="row">Tras el primer positivo</th><td>16,1%</td></tr><tr><th scope="row">Tras dos positivos</th><td>78,5%</td></tr></tbody></table></div><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="Odds iniciales = (0,01) / (0,99)" class="equation" role="math"><span aria-hidden="true">Odds iniciales = <span class="math-fraction"><span>0,01</span><span>0,99</span></span></span></div><div aria-label="RV+ = (0,95) / (1 − 0,95) = 19" class="equation" role="math"><span aria-hidden="true">RV+ = <span class="math-fraction"><span>0,95</span><span>1 − 0,95</span></span> = 19</span></div><div aria-label="Odds tras dos positivos = ( (0,01) / (0,99) ) × 19 × 19" class="equation" role="math"><span aria-hidden="true">Odds tras dos positivos = (<span class="math-fraction"><span>0,01</span><span>0,99</span></span>) × 19 × 19</span></div><div aria-label="P(E ∣ +,+) = (361) / (460) ≈ 78,5%" class="equation" role="math"><span aria-hidden="true">P(E ∣ +,+) = <span class="math-fraction"><span>361</span><span>460</span></span> ≈ 78,5%</span></div></div>
+<p>En este ejemplo, un positivo y un negativo se compensan porque sus razones de verosimilitud son recíprocas. Con otros rendimientos, el riesgo final puede diferir del inicial. Si la segunda prueba <strong>repite exactamente</strong> el primer resultado, dos positivos dejan la probabilidad en el 16,1%.</p>
+<h5 class="guide-subheading">Dependencia parcial. ¿Cuántos errores se repiten?</h5>
+<p>Imagina que de cada 100 personas sin la enfermedad que han dado positivo, 30 vuelven a dar positivo. En este grupo, la especificidad de la segunda prueba es del <strong>70%</strong>. Si entre las personas con la enfermedad que han dado positivo la sensibilidad es del 95%, el segundo positivo multiplica las <em>odds</em> por 0,95 ÷ 0,30 ≈ 3,17. El riesgo pasa del 16,1% al <strong>37,8%</strong>.</p>
+<p>¿Y si la primera prueba ha dado negativo? Partimos del riesgo residual (1 − VPN), aproximadamente el 0,053%. Supongamos que en este grupo la segunda prueba tiene una sensibilidad del 80% y una especificidad del 98%. Un positivo multiplica las <em>odds</em> por 0,80 ÷ 0,02 = 40. La probabilidad final es del <strong>2,08%</strong>.</p>
+<p><strong>¿Cómo se calcula cada casilla?</strong> Elige la fila del primer resultado y aplica las tasas de la segunda prueba en esa fila. Si <em>s</em> es la sensibilidad y <em>e</em> la especificidad, expresadas entre 0 y 1, multiplica las <em>odds</em> de la fila por la razón que corresponde al segundo resultado.</p><div aria-label="Fórmulas" class="formula-card" tabindex="0"><div aria-label="RV+ = (s) / (1 − e)" class="equation" role="math"><span aria-hidden="true">RV+ = <span class="math-fraction"><span>s</span><span>1 − e</span></span></span></div><div aria-label="RV− = (1 − s) / (e)" class="equation" role="math"><span aria-hidden="true">RV− = <span class="math-fraction"><span>1 − s</span><span>e</span></span></span></div></div>
+<p><strong>Pruébalo.</strong> Sube la especificidad tras un primer positivo del 70% al 95%. El riesgo tras dos positivos sube al 78,5%. Observa cómo la fila del primer negativo se mantiene igual.</p>
+<p>Si las tasas coinciden en ambas filas, recuperamos la independencia condicional. Al cambiarlas también puede variar el rendimiento global de la segunda prueba. Los valores son hipotéticos. Para estimarlos hacen falta resultados de ambas pruebas y un patrón de referencia adecuado en cada grupo. Si solo se comprueban los positivos, esos datos no permiten estimar la fila de los negativos.</p>
+<p class="source-note"><a href="https://www.ncbi.nlm.nih.gov/books/NBK235178/" rel="noopener" target="_blank">The Use of Diagnostic Tests: A Probabilistic Approach · Sequential testing</a></p></div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>Carga el ejemplo del 1% y compara los dos positivos bajo independencia con el ejemplo de dependencia parcial. ¿Qué tasa explica el cambio después de dos positivos?</p>
+<div class="guide-actions">
+<button class="btn-primary" data-sequence-example="" type="button">Carga el ejemplo del 1% con dos pruebas del 95%</button>
+<button class="btn-primary" data-partial-example="" type="button">Carga el ejemplo de dependencia parcial</button>
+<button type="button" class="btn-link" data-quiz-topic="sequence">Practica con preguntas</button>
+</div>
+<p class="source-note">Se sustituirán los ajustes de ambas pruebas.</p>
+</div>
+</section>
+<section aria-labelledby="sec-samples-heading" class="theory-section" id="sec-samples" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-samples-heading">8. Identificación de muestras</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Qué error puede repetirse aunque cambiemos la técnica de análisis?</p>
+<p class="chapter-lead">Comprobar el resultado analítico y comprobar la identidad del material resuelven problemas distintos.</p>
+<div class="chapter-body">
+<h5 class="guide-subheading" id="sampleIdentity" tabindex="-1">¿De quién es la muestra?</h5>
+<p><strong>Ejemplo hipotético.</strong> Un análisis de sangre detecta una variante genética. El laboratorio vuelve a analizar el ADN del mismo tubo con otra técnica y obtiene el mismo resultado. ¿Qué nos permite afirmar esta coincidencia?</p>
+<details class="help-details"><summary>¿Qué hemos confirmado y qué queda por comprobar?</summary>
+<p>La coincidencia refuerza la evidencia de que la variante está presente en el material analizado. Si el tubo se ha atribuido a otra persona, ambos análisis pueden reproducir el mismo error de atribución.</p>
+<p>Para investigar una posible confusión, se puede revisar la trazabilidad desde la recogida hasta el informe y comparar el perfil de ADN de la muestra con el de una muestra de referencia de origen verificado. Una discrepancia requiere investigación.</p></details>
+<p class="source-note">Una revisión sobre calidad en pruebas genéticas examina los riesgos de la recogida de muestras. En un ensayo multicéntrico, la comparación de perfiles de ADN permitió detectar biopsias mal identificadas. <a href="https://doi.org/10.1136/jclinpath-2011-200519" rel="noopener" target="_blank">Ravine &amp; Suthers (2012)</a> · <a href="https://doi.org/10.1200/JCO.2010.32.1646" rel="noopener" target="_blank">Marberger et al. (2011)</a></p>
+<h5 class="guide-subheading">¿Qué enseña el escenario 11?</h5>
+<p>La probabilidad de error de identificación (ε) indica con qué frecuencia se analiza material de otra persona. Si ambas personas comparten el estado de portador, la clasificación puede coincidir por azar. La prevalencia entre las muestras ajenas (q) puede diferir de la prevalencia de la población estudiada (P).</p>
+<p>Con los valores hipotéticos del ejemplo, por cada millón de personas estudiadas esperamos <strong>48,36 falsos positivos dobles</strong> si reutilizamos la muestra y <strong>1,05</strong> con identificaciones independientes. Solo contamos personas sin la variante que dan positivo dos veces. La matriz del modo «Identificación de muestras» resume la primera prueba sobre 1.000 personas y puede ocultar estas diferencias por redondeo.</p>
+<details class="math-details" id="sampleMath" tabindex="-1"><summary>¿Cómo se calcula el efecto de una muestra ajena?</summary>
+<p>R es la probabilidad de que una muestra ajena dé positivo. Se y Sp son la sensibilidad y la especificidad analíticas. Todas las tasas se expresan entre 0 y 1.</p><div class="formula-card sample-formula" tabindex="0" aria-label="Fórmulas"><div class="equation" role="math" aria-label="R = q × Se + (1 − q) × (1 − Sp)"><span aria-hidden="true">R = q × Se + (1 − q) × (1 − Sp)</span></div><div class="equation" role="math" aria-label="Se efectiva = (1 − ε) × Se + ε × R"><span aria-hidden="true">Se efectiva = (1 − ε) × Se + ε × R</span></div><div class="equation" role="math" aria-label="Sp efectiva = (1 − ε) × Sp + ε × (1 − R)"><span aria-hidden="true">Sp efectiva = (1 − ε) × Sp + ε × (1 − R)</span></div></div>
+<p>Para una persona sin la variante, w = ε × q es la probabilidad de que la muestra contenga la variante. F es la probabilidad de un falso positivo en una prueba. Con la misma muestra, ambos análisis comparten el estado del material. Con una extracción independiente, el origen se vuelve a determinar al azar. Con una segunda identificación perfecta, solo queda el riesgo analítico en la segunda prueba.</p><div class="formula-card sample-formula" tabindex="0" aria-label="Fórmulas"><div class="equation" role="math" aria-label="F = w × Se + (1 − w) × (1 − Sp)"><span aria-hidden="true">F = w × Se + (1 − w) × (1 − Sp)</span></div><div class="equation" role="math" aria-label="Misma muestra · P(++ | D = 0) = w × Se² + (1 − w) × (1 − Sp)²"><span aria-hidden="true">Misma muestra · P(++ | D = 0) = w × Se² + (1 − w) × (1 − Sp)²</span></div><div class="equation" role="math" aria-label="Nueva muestra independiente · P(++ | D = 0) = F²"><span aria-hidden="true">Nueva muestra independiente · P(++ | D = 0) = F²</span></div><div class="equation" role="math" aria-label="Nueva muestra verificada · P(++ | D = 0) = F × (1 − Sp)"><span aria-hidden="true">Nueva muestra verificada · P(++ | D = 0) = F × (1 − Sp)</span></div></div>
+<p>Para obtener el recuento esperado por millón, multiplica la probabilidad de dos positivos entre las personas sin la variante (D = 0) por 1.000.000 × (1 − P).</p>
+<p>Suponemos errores analíticos independientes dado el estado del material y un intercambio aleatorio. Un error persistente en la historia clínica podría afectar a dos extracciones. El modelo no cubre este mecanismo ni permite atribuir responsabilidades.</p></details>
+</div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>En el escenario 11, pon ε a cero y compara los falsos positivos dobles por millón. Explica por qué el resultado cambia más al reutilizar la muestra.</p>
+<div class="guide-actions">
+<button type="button" class="btn-primary" data-sample-example>Abre el ejemplo de identificación de muestras</button>
+<button type="button" class="btn-link" data-quiz-topic="sequence">Practica con preguntas</button>
+<button type="button" class="btn-link" data-guide-jump="sec-clinical">Relaciona el resultado con una decisión</button>
+</div>
+<p class="source-note">Solo se restablecerán los ajustes del modo «Identificación de muestras».</p>
+</div>
+</section>
+<section aria-labelledby="sec-clinical-heading" class="theory-section" id="sec-clinical" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-clinical-heading">9. Interpretación clínica del resultado</h4>
+<p class="guide-question"><strong>Pregunta clave</strong>¿Qué información necesitamos para pasar del resultado a una decisión?</p>
+<p class="chapter-lead">Una probabilidad posterior informa una decisión; el contexto determina su umbral.</p><div class="chapter-body"><ol class="clinical-steps"><li>
+<h5 class="guide-subheading">Define la pregunta</h5>
+<p>¿Qué enfermedad de interés y qué decisión se quiere informar? Un mismo biomarcador puede tener usos y umbrales distintos.</p></li><li>
+<h5 class="guide-subheading">Sitúa la probabilidad previa</h5>
+<p>Considera la población, los síntomas y los antecedentes antes de conocer el resultado. La prevalencia del simulador representa una cohorte, no todos los pacientes individuales.</p></li><li>
+<h5 class="guide-subheading">Comprueba a quién se aplica el rendimiento</h5>
+<p>Revisa el patrón de referencia, el tipo de paciente, la gravedad, el momento de la prueba y la incertidumbre de las estimaciones. Una muestra de controles muy sanos puede no representar la consulta real.</p></li><li>
+<h5 class="guide-subheading">Actualiza el riesgo</h5>
+<p>Utiliza la RV correspondiente al resultado. Mantén separados el VPN y la probabilidad de enfermedad tras un negativo (1 − VPN).</p></li><li>
+<h5 class="guide-subheading">Relaciona riesgo y consecuencias</h5>
+<p>La decisión depende del perjuicio de omitir un caso, del de un falso positivo y del beneficio y riesgo de las acciones disponibles. Un umbral de laboratorio no es un umbral de tratamiento.</p></li><li>
+<h5 class="guide-subheading">Valora qué falta para decidir</h5>
+<p>Un resultado puede dejar suficiente incertidumbre para requerir otra prueba o seguimiento según un protocolo validado. Repetir pruebas relacionadas no aporta necesariamente evidencia independiente.</p></li></ol><aside class="clinical-pearl"><strong>Dos umbrales distintos</strong>
+<p>El umbral c transforma un valor del biomarcador en positivo o negativo. El umbral de decisión clínica compara una probabilidad posterior con las consecuencias de actuar. Maximizar Youden no define esa decisión.</p></aside>
+<p class="source-note">Lectura de apoyo: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4916916/" rel="noopener" target="_blank">Usher-Smith et al., BMJ 2016</a>.</p>
+<h5 class="guide-subheading" id="biopsyExample" tabindex="-1">Tras una biopsia positiva, ¿hace falta otra muestra?</h5>
+<p>Depende de la duda que se quiera resolver. Una segunda opinión puede ser útil con el tejido disponible. Que dos lecturas coincidan en una persona no demuestra que sean independientes ni que siempre coincidan.</p><ul class="concept-list"><li><strong>Si la duda es interpretativa,</strong> otro patólogo puede revisar las mismas láminas y detectar un detalle que pasó inadvertido. Una lectura a ciegas reduce la influencia del primer informe, pero ambos examinan el mismo tejido.</li><li><strong>Si la duda es técnica,</strong> repetir una tinción o un análisis sobre el mismo material puede ayudar a comprobar si el resultado se reproduce. Un problema de conservación compartido puede persistir.</li><li><strong>Si la duda es el muestreo,</strong> revisar la lámina no permite ver una zona que no se recogió. Otra muestra puede aportar tejido diferente, pero la localización de la lesión o el método de obtención pueden volver a condicionar el resultado.</li></ul>
+<p>Antes de atribuir a un segundo positivo todo el peso de una prueba independiente, se necesitan datos sobre el rendimiento conjunto de ambas pruebas. Los equipos clínico y de anatomía patológica valoran si procede revisar el material, realizar estudios complementarios u obtener otra muestra. Los porcentajes del capítulo de pruebas secuenciales son hipotéticos y no estiman el rendimiento de una biopsia.</p>
+</div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Ponlo en práctica</h5>
+<p>Carga el ejemplo de exclusión y aumenta el riesgo previo sin cambiar el umbral. ¿Qué cambia en el riesgo residual tras un negativo? ¿Qué información te faltaría para decidir si hace falta investigar más?</p>
+<div class="guide-actions">
+<button type="button" class="demo-button" data-load-scenario="ruleOutDdimer" data-guide-focus="probability">Explora el riesgo tras un negativo</button>
+<button type="button" class="btn-link" data-quiz-topic="bayes">Practica con preguntas</button>
+</div>
+
+</div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-resources">
+<h3 id="guide-part-resources">Recursos</h3>
+<section aria-labelledby="sec-references-heading" class="theory-section" id="sec-references" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-references-heading">Glosario y bibliografía</h4>
+<h5 class="guide-subheading">Glosario</h5>
+<dl class="glossary"><div><dt>μ / σ</dt><dd>Media / desviación estándar de la distribución.</dd></div><div><dt>Φ / densidad</dt><dd>Φ acumula el área hasta un valor. La densidad es la altura de la curva.</dd></div><div><dt>FPR / FNR</dt><dd>Tasas de falsos positivos entre controles y falsos negativos entre casos.</dd></div><div><dt>Odds</dt><dd>P / (1 − P): relación entre la probabilidad de que ocurra un evento y de que no ocurra.</dd></div><div><dt>RV / LR</dt><dd>Factor por el que el resultado multiplica las odds previas.</dd></div><div><dt>AUC / J(c)</dt><dd>AUC resume la ordenación; J(c) es la distancia vertical con signo a la diagonal para un umbral.</dd></div><div><dt>Independencia condicional</dt><dd>Dentro de cada grupo definido por la presencia o ausencia de enfermedad, la probabilidad del segundo resultado es la misma sea cual sea el primero.</dd></div></dl>
+<h5 class="guide-subheading">Bibliografía</h5>
+<p>Los enlaces externos requieren conexión a Internet.</p><ul class="ref-list"><li class="ref-item"><a href="https://doi.org/10.1136/bmj.308.6943.1552" rel="noopener" target="_blank">Altman DG, Bland JM. (1994). Diagnostic tests 1: Sensitivity and specificity. BMJ.</a></li><li class="ref-item"><a href="https://doi.org/10.1136/bmj.309.6947.102" rel="noopener" target="_blank">Altman DG, Bland JM. (1994). Diagnostic tests 2: Predictive values. BMJ.</a></li><li class="ref-item"><a href="https://www.bmj.com/content/329/7458/168" rel="noopener" target="_blank">Deeks JJ, Altman DG. (2004). Diagnostic tests 4: likelihood ratios. BMJ.</a></li><li class="ref-item"><a href="https://www.bmj.com/content/353/bmj.i3139" rel="noopener" target="_blank">Usher-Smith JA, Sharp SJ, Griffin SJ. (2016). The spectrum effect in tests for risk prediction, screening, and diagnosis. BMJ.</a></li><li class="ref-item"><a href="https://doi.org/10.1056/NEJM197507312930513" rel="noopener" target="_blank">Fagan TJ. (1975). Nomogram for Bayes’s theorem. NEJM.</a></li><li class="ref-item"><a href="https://doi.org/10.1148/radiology.143.1.7063747" rel="noopener" target="_blank">Hanley JA, McNeil BJ. (1982). The meaning and use of the area under a ROC curve. Radiology.</a></li><li class="ref-item"><a href="https://doi.org/10.1002/1097-0142(1950)3:1%3C32::AID-CNCR2820030106%3E3.0.CO;2-3" rel="noopener" target="_blank">Youden WJ. (1950). Index for rating diagnostic tests. Cancer.</a></li><li class="ref-item"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm" rel="noopener" target="_blank">NIST. Normal Distribution.</a></li><li class="ref-item"><a href="https://doi.org/10.1186/s41512-024-00175-3" rel="noopener" target="_blank">A review of methods for the analysis of diagnostic tests performed in sequence.</a></li><li class="ref-item"><a href="https://doi.org/10.5858/arpa.2026-0016-CP" rel="noopener" target="_blank">Nakhleh RE et al. (2026). Interpretive diagnostic error reduction. Guideline update. Archives of Pathology &amp; Laboratory Medicine.</a></li><li class="ref-item"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5885481/" rel="noopener" target="_blank">Evaluating imaging-pathology concordance and discordance after ultrasound-guided breast biopsy.</a></li><li class="ref-item"><a href="https://doi.org/10.1136/jclinpath-2011-200519" rel="noopener" target="_blank">Ravine D, Suthers G. (2012). Quality standards and samples in genetic testing. Journal of Clinical Pathology.</a></li><li class="ref-item"><a href="https://doi.org/10.1200/JCO.2010.32.1646" rel="noopener" target="_blank">Marberger M et al. (2011). Biopsy misidentification identified by DNA profiling in a large multicenter trial. Journal of Clinical Oncology.</a></li><li class="ref-item"><a href="https://doi.org/10.1200/JCO.23.02225" rel="noopener" target="_blank">Bedrosian I et al. (2024). Germline testing in patients with breast cancer. ASCO–Society of Surgical Oncology guideline. Journal of Clinical Oncology.</a></li></ul>
+</section>
+</section>

@@ -1,0 +1,321 @@
+
+<section class="guide-part" aria-labelledby="guide-part-start">
+<h3 id="guide-part-start">Introduction</h3>
+<section aria-labelledby="sec-audience-heading" class="theory-section" id="sec-audience" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-audience-heading">Before you start: who it is for and how to use it</h4>
+<p class="chapter-lead">An open learning tool for anyone who wants to understand how a test provides information—and why it can also be wrong.</p>
+<h5 class="guide-subheading">Who is it for?</h5>
+<p>The simulator is primarily intended for <strong>biomedical and biostatistics students</strong>, as well as learners in medicine, nursing, pharmacy, biology, epidemiology and other health sciences. It also supports educators, professionals in training and anyone revisiting diagnostic testing.</p>
+<p>You do not need a healthcare qualification or prior mastery of the formulas. Anyone can use it to explore false positives and false negatives, understand why a result is not a certainty, and see how disease frequency affects interpretation.</p>
+<h5 class="guide-subheading">What can you learn?</h5><ul class="concept-list"><li>Connect the cutoff with sensitivity, specificity and both types of error.</li><li>Distinguish the probability of a result among people with or without disease from disease probability after a result.</li><li>Understand confusion matrices, predictive values, likelihood ratios and ROC curves.</li><li>See how prevalence changes the meaning of a positive or negative result while conditional test performance remains fixed.</li></ul>
+<h5 class="guide-subheading">When and how can you use it?</h5><ul class="concept-list"><li><strong>In class:</strong> display a scenario, ask learners to predict the effect of moving the cutoff, then compare their predictions with the curves and counts.</li><li><strong>In seminars and practical sessions:</strong> compare scenarios in small groups and explain which errors increase or decrease, and why.</li><li><strong>For independent study:</strong> follow the handbook, try guided experiments and check your understanding with the self-assessment cases.</li><li><strong>For training and public education:</strong> illustrate rare-disease screening or explain why test results need context.</li></ul>
+<h5 class="guide-subheading">A simple starting route</h5><ol class="reading-steps"><li>Choose a scenario in the guide, read its question and open it in the simulator.</li><li>Predict what will change, then adjust one variable at a time.</li><li>Compare the curves, four counts and disease probability before and after the test.</li><li>Explain the result in your own words and consult the relevant handbook chapter.</li></ol>
+<p>In the simulator, choose the view that fits your question: overview, matrix, curves, probability or distributions. Sequential testing and specimen identification use their own settings.</p>
+<h5 class="guide-subheading">Scope and limits</h5>
+<p>This is an <strong>educational simulator</strong> using synthetic data and arbitrary units. Scenario names provide context; they do not necessarily reproduce a commercial test’s performance or laboratory cutoffs. It is not designed to interpret personal laboratory results, validate a test or make patient-care decisions. Clinical application requires validated evidence, a suitable reference standard and the individual patient’s context.</p>
+<p>Open it in a browser without installing software or creating an account. Once you have the file, it works offline; external references require Internet access. Explore with a mouse or keyboard in Catalan, Spanish or English. For reuse or adaptation, see the CC BY-NC 4.0 licence in the credits.</p>
+</section>
+<section aria-labelledby="sec-scenarios-heading" class="theory-section" id="sec-scenarios" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-scenarios-heading">Scenario guide</h4>
+<p class="chapter-lead">Eleven starting points for one question: what does a test result tell us? Open a scenario, predict what will happen and check it in the simulator.</p>
+<p>All scenarios are synthetic. Clinical names provide context, not reference values or care protocols. Scenarios 1–10 load their initial values in the simulator. Scenario 11 only resets the values in the simulator’s Specimen identification mode.</p><div class="scenario-catalog">
+<details class="scenario-entry"><summary><strong id="guide-troponin">1. Troponin (Elevated biomarker)</strong><span>What changes when you raise the threshold?</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> An elevated marker illustrates a test where high values are classified as positive. The populations overlap despite having different means.</p>
+<p><strong>Try it.</strong> Raise the threshold: false positives and detected cases both decrease. Then lower it and explain which error increases.</p>
+<p><strong>Keep in mind.</strong> “Troponin” provides context; neither the values nor the threshold represent a real clinical assay.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="troponin">Initial prevalence: <!--prev:troponin-->%</span><button aria-describedby="guide-troponin" class="btn-primary" data-load-scenario="troponin" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-platelets">2. Platelets (Decreased biomarker)</strong><span>What if low values indicate a positive result?</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> The direction is reversed: values below the threshold count as positive. Positive does not always mean high.</p>
+<p><strong>Try it.</strong> Raise the threshold and compare sensitivity with scenario 1. Identify which side of the cutoff contains positive results.</p>
+<p><strong>Keep in mind.</strong> The classification concerns the condition defined in the model. A low platelet count alone does not identify a specific cause.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="platelets">Initial prevalence: <!--prev:platelets-->%</span><button aria-describedby="guide-platelets" class="btn-primary" data-load-scenario="platelets" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-highSeparation">3. Excellent Assay (High separation)</strong><span>What does strong separation allow?</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> The distributions are narrow and far apart. With little overlap, many thresholds produce few errors.</p>
+<p><strong>Try it.</strong> Move the threshold between the populations and then towards a tail. High AUROC does not make every threshold equally useful.</p>
+<p><strong>Keep in mind.</strong> This is a teaching extreme. Discrimination does not establish calibration or clinical benefit.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="highSeparation">Initial prevalence: <!--prev:highSeparation-->%</span><button aria-describedby="guide-highSeparation" class="btn-primary" data-load-scenario="highSeparation" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-highOverlap">4. Weak Assay (High overlap)</strong><span>When populations almost overlap</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> The means are close relative to their spread. Many values are compatible with either class.</p>
+<p><strong>Try it.</strong> Seek high sensitivity and observe the false positives. Compare ROC and PR with scenario 3.</p>
+<p><strong>Keep in mind.</strong> Moving a threshold cannot remove overlap or create information absent from the marker.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="highOverlap">Initial prevalence: <!--prev:highOverlap-->%</span><button aria-describedby="guide-highOverlap" class="btn-primary" data-load-scenario="highOverlap" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-unequalVariance">5. Unequal variances (σ<sub>D</sub> &gt; σ<sub>H</sub>)</strong><span>When one population is more variable</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> Cases have greater spread than controls. The tails and trade-off between errors are no longer symmetric.</p>
+<p><strong>Try it.</strong> Change only the case standard deviation. Observe the tails and compare the maximum-J cutoff before and after.</p>
+<p><strong>Keep in mind.</strong> The J search optimizes a single cutoff within the available range; it does not account for costs or two-cutoff rules.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="unequalVariance">Initial prevalence: <!--prev:unequalVariance-->%</span><button aria-describedby="guide-unequalVariance" class="btn-primary" data-load-scenario="unequalVariance" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-ruleOutDdimer">6. Emergency Rule-Out (D-Dimer · SnNout)</strong><span>Prioritizing case detection</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> The initial threshold favours sensitivity. A strategy that misses few cases may generate more false alarms.</p>
+<p><strong>Try it.</strong> Raise the threshold and track false negatives and risk after a negative. Then increase prevalence without moving the threshold.</p>
+<p><strong>Keep in mind.</strong> D-dimer is illustrative context. A negative does not automatically exclude disease: prior risk and context still matter.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="ruleOutDdimer">Initial prevalence: <!--prev:ruleOutDdimer-->%</span><button aria-describedby="guide-ruleOutDdimer" class="btn-primary" data-load-scenario="ruleOutDdimer" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-ruleInOnco">7. Oncology Confirmation (SpPin)</strong><span>Reducing false alarms</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> The initial threshold favours specificity, at the cost of missing some cases. This contrasts with the previous scenario.</p>
+<p><strong>Try it.</strong> Lower the threshold and compare additional cases detected with added false positives. Reduce prevalence and inspect PPV.</p>
+<p><strong>Keep in mind.</strong> The oncology label does not mean a positive confirms a diagnosis. No real confirmation pathway is modelled.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="ruleInOnco">Initial prevalence: <!--prev:ruleInOnco-->%</span><button aria-describedby="guide-ruleInOnco" class="btn-primary" data-load-scenario="ruleInOnco" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-rareScreening">8. Rare Disease Screening (Prev. 1%)</strong><span>When disease affects 1% of the population</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> A test with good sensitivity and specificity is applied to far more non-cases than cases. False positives can account for a large share of positive results.</p>
+<p><strong>Try it.</strong> Increase only prevalence from 1% to 20%. Compare the matrix, PPV and PR; confirm that ROC stays unchanged.</p>
+<p><strong>Keep in mind.</strong> Conditional distributions are held fixed. In real populations, test performance may also change.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="rareScreening">Initial prevalence: <!--prev:rareScreening-->%</span><button aria-describedby="guide-rareScreening" class="btn-primary" data-load-scenario="rareScreening" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-bayes">9. Bayes · 90% sensitivity and specificity</strong><span>From prior risk to risk after a positive</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> The initial threshold gives approximately 90% sensitivity and specificity at 20% prevalence. PPV is about 69.2%, not 90%.</p>
+<p><strong>Try it.</strong> Change only prevalence. Compare prior risk with risk after a positive and relate this to Bayes’ formula.</p>
+<p><strong>Keep in mind.</strong> Sensitivity, specificity and PPV answer different questions.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="bayes">Initial prevalence: <!--prev:bayes-->%</span><button aria-describedby="guide-bayes" class="btn-primary" data-load-scenario="bayes" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-radiographyAI">10. Radiography AI · score and low prevalence</strong><span>An AI score against a binary reference</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> A fictional AI assigns scores between 0 and 1 to radiographs from people with or without the target condition. Logit-normal distributions allow asymmetric shapes.</p>
+<p><strong>Try it.</strong> Change prevalence from 1% to 20% and compare AUROC, AUPRC and PPV. Then move the score threshold: the point changes, not the areas.</p>
+<p><strong>Keep in mind.</strong> A score of 0.8 does not necessarily imply 80% risk. μ and σ describe logit(score); the curves represent people, not uncertainty for a single radiograph.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="radiographyAI">Initial prevalence: <!--prev:radiographyAI-->%</span><button aria-describedby="guide-radiographyAI" class="btn-primary" data-load-scenario="radiographyAI" type="button">Load this scenario</button></div></div></details>
+<details class="scenario-entry"><summary><strong id="guide-sampleID">11. Specimen identification ↗</strong><span>Does the result belong to the right person?</span></summary><div class="scenario-body">
+<p><strong>Context.</strong> Genetic testing can influence decisions about risk-reducing surgery. Here, having the condition means carrying the variant. Settings are independent of the main simulator.</p>
+<p><strong>Try it.</strong> Set sensitivity and specificity to 99.9% and simulate one misidentified specimen in a thousand. Compare false positives per million when retesting the same material and collecting an independent sample. Then set ε to zero.</p>
+<p><strong>Keep in mind.</strong> Variant prevalence is 5% in both populations. The error rates are hypothetical and can be adjusted in the simulator.</p><div class="scenario-actions"><span class="scenario-initial" data-scenario-prevalence="sampleID">Initial prevalence: <!--prev:sampleID-->%</span><button aria-describedby="guide-sampleID" class="btn-primary" data-load-scenario="sampleID" type="button">Open scenario 11 in the simulator →</button></div></div></details></div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-foundations">
+<h3 id="guide-part-foundations">Test fundamentals</h3>
+<section aria-labelledby="sec-intro-heading" class="theory-section" id="sec-intro" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-intro-heading">1. Continuous distributions and decision thresholds</h4>
+<p class="guide-question"><strong>Key question</strong>How does a continuous measurement become a positive or negative result?</p>
+<p>Many laboratory tests measure a biomarker on a <strong>continuous scale</strong>. Values from people with the target disease and those without it can overlap: the same value may occur in both groups. To study test performance, group membership is established using a <strong>reference standard</strong>, often called a <em>gold standard</em>, which may itself have limitations.</p>
+<p>A <strong>cutoff or decision threshold (c)</strong> turns the continuous measurement into a positive or negative result. Moving it changes the balance between detected cases, false alarms and missed cases. This classification threshold does not, on its own, determine whether someone should be treated, admitted or discharged.</p><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="Population without the target disease: X H ∼ N(μ H , σ H 2 )" class="equation" role="math"><span aria-hidden="true">Population without the target disease: X<sub>H</sub> ∼ N(μ<sub>H</sub>, σ<sub>H</sub><sup>2</sup>)</span></div><div aria-label="Population with the target disease: X D ∼ N(μ D , σ D 2 )" class="equation" role="math"><span aria-hidden="true">Population with the target disease: X<sub>D</sub> ∼ N(μ<sub>D</sub>, σ<sub>D</sub><sup>2</sup>)</span></div></div>
+<p>Here both groups follow normal distributions: μ is the mean and σ is the standard deviation. This is a teaching simplification; real biomarkers are not always normally distributed. <strong>Heteroscedasticity</strong> means unequal variances (σ<sub>D</sub>² ≠ σ<sub>H</sub>²). Dispersion may vary with population, severity or other factors; it is not necessarily greater in the group with disease.</p>
+<p class="chapter-lead">Probability is an area under a curve. Height only indicates density.</p>
+<h5 class="guide-subheading">Read the chart in three steps</h5><ol class="reading-steps"><li>The horizontal axis is the biomarker value. Mean μ locates the center of each population.</li><li>Standard deviation σ describes width. A wider bell is lower because its total area stays the same.</li><li>Cutoff c separates negative and positive results. Each shaded region combines test result and true disease status.</li></ol><div class="chapter-body">
+<p>Examples are synthetic and use arbitrary units. “Without disease” means without the target disease according to the reference standard, not necessarily without other conditions.</p>
+<p>Each curve is a conditional density: its full area is 1. Height is neither a point probability nor a patient count. Areas on either side of cutoff c give conditional rates; multiplying by P or 1 − P gives cohort proportions. Prevalence does not change these curves when the conditional distributions remain fixed.</p>
+<p>Unequal variances (σ<sub>D</sub> ≠ σ<sub>H</sub>) can produce more than one intersection. This simulator uses a single-cutoff rule, which is not always the best possible decision rule. The normal distribution extends across the real line; negative plotted values are a model consequence, not validated clinical concentrations.</p></div>
+<p class="source-note"><a href="https://www.bmj.com/content/345/bmj.e3999" rel="noopener" target="_blank">BMJ · Interpreting diagnostic accuracy studies for patient care</a></p>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>In the troponin scenario, raise the cutoff and identify which areas of the chart grow.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="distributions" data-demo="threshold" type="button">Try moving the cutoff <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="cutoff">Practice questions</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-intrinsic-heading" class="theory-section" id="sec-intrinsic" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-intrinsic-heading">2. Sensitivity, specificity and polarity</h4>
+<p class="guide-question"><strong>Key question</strong>What share of cases do we detect, and what share of controls do we classify correctly?</p>
+<p class="chapter-lead">Sensitivity and specificity start with a person’s true disease status.</p>
+<p class="chapter-introduction">To assess a test, first look within each group. Among people with the target disease, how many test positive? Among those without it, how many test negative? Sensitivity answers the first question and specificity the second. Moving the cutoff changes this balance; you must also specify whether disease is associated with high or low biomarker values.</p><div aria-label="The denominator is the key" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>The denominator is the key</caption><thead><tr><th scope="col">Metric</th><th scope="col">Starting group</th><th scope="col">What do we count?</th></tr></thead><tbody><tr><th scope="row">Sensitivity</th><td>People with disease</td><td>TP / (TP + FN)</td></tr><tr><th scope="row">Specificity</th><td>People without disease</td><td>TN / (TN + FP)</td></tr><tr><th scope="row">PPV</th><td>Positive results</td><td>TP / (TP + FP)</td></tr><tr><th scope="row">NPV</th><td>Negative results</td><td>TN / (TN + FN)</td></tr></tbody></table></div>
+<p>For higher-positive markers, lowering c increases sensitivity and decreases specificity. For lower-positive markers, raising c has that same effect. The inequality is part of the test definition.</p><div class="chapter-body"><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="Sens = P(Test+ ∣ Disease)" class="equation" role="math"><span aria-hidden="true">Sens = P(Test+ ∣ Disease)</span></div><div aria-label="Spec = P(Test− ∣ No disease)" class="equation" role="math"><span aria-hidden="true">Spec = P(Test− ∣ No disease)</span></div><div aria-label="FNR = 1 − Sens" class="equation" role="math"><span aria-hidden="true">FNR = 1 − Sens</span></div><div aria-label="FPR = 1 − Spec" class="equation" role="math"><span aria-hidden="true">FPR = 1 − Spec</span></div></div>
+<p>The vertical bar “|” means “given that”: sensitivity starts with people with disease, and specificity with people without disease. “Positive” describes the decision rule’s result, not certainty of disease.</p>
+<details class="math-details"><summary>Show the formulas</summary><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="Higher values = positive: Sens = 1 − Φ D (c)" class="equation" role="math"><span aria-hidden="true">Higher values = positive: Sens = 1 − Φ<sub>D</sub>(c)</span></div><div aria-label="Spec = Φ H (c)" class="equation" role="math"><span aria-hidden="true">Spec = Φ<sub>H</sub>(c)</span></div><div aria-label="Lower values = positive: Sens = Φ D (c)" class="equation" role="math"><span aria-hidden="true">Lower values = positive: Sens = Φ<sub>D</sub>(c)</span></div><div aria-label="Spec = 1 − Φ H (c)" class="equation" role="math"><span aria-hidden="true">Spec = 1 − Φ<sub>H</sub>(c)</span></div></div></details>
+<p>Sensitivity and specificity do not depend on the case proportion when conditional distributions and cutoff remain fixed. Across clinical settings, severity, comorbidities and alternative diagnoses can change them: this is the spectrum effect.</p><div class="clinical-pearl">SnNout and SpPin are teaching mnemonics. High sensitivity or specificity alone does not guarantee exclusion or confirmation. Combine both using likelihood ratios and assess post-test risk in context.</div></div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>Load the platelet scenario. Predict how sensitivity will change if you raise the cutoff, then check your prediction.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="distributions" data-demo="polarity" type="button">Explore a lower-positive marker <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="cutoff">Practice questions</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-matrix-heading" class="theory-section" id="sec-matrix" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-matrix-heading">3. Confusion matrix</h4>
+<p class="guide-question"><strong>Key question</strong>How do test rates translate into counts of people?</p>
+<p class="chapter-lead">The rows group the test results and the columns show disease status according to the reference standard. The four cells tell us who was classified correctly and where errors occurred.</p>
+<ul class="concept-list"><li><strong>TP:</strong> positive result with disease.</li><li><strong>FP:</strong> positive result without disease.</li><li><strong>FN:</strong> negative result with disease.</li><li><strong>TN:</strong> negative result without disease.</li></ul>
+<p>For a cohort of size N and prevalence P, first calculate the column totals (N × P and N × (1 − P)). Apply sensitivity to the column with disease and specificity to the other column. Subtract from the corresponding totals to fill the remaining cells.</p>
+<div aria-label="Worked example: P = 1%, sensitivity = 93%, specificity = 99%" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>Worked example: P = 1%, sensitivity = 93%, specificity = 99%</caption><thead><tr><th scope="col">In 1,000 people</th><th scope="col">With disease</th><th scope="col">Without disease</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Test +</th><td>9.3</td><td>9.9</td><td>19.2</td></tr><tr><th scope="row">Test −</th><td>0.7</td><td>980.1</td><td>980.8</td></tr><tr><th scope="row">Total</th><td>10</td><td>990</td><td>1,000</td></tr></tbody></table></div>
+<p class="worked-explanation">In this example, 10 people per 1,000 have the disease. At 93% sensitivity, we expect 9.3 TP and 0.7 FN. Of the 990 people without disease, 99% specificity gives 980.1 TN and leaves 9.9 FP.</p>
+<p>The matrix shows rounded expected counts for 1,000 people, not a random sample. Cell percentages use a denominator of 1,000. Metrics use unrounded probabilities, so they may differ from ratios calculated from the table. Each icon represents ten people and can contain fractional colors.</p>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>Load the rare-disease screening scenario. Identify the four cells and add up the positives. Then raise the cutoff and see which cells gain people.</p>
+<div class="guide-actions">
+<button type="button" class="demo-button" data-load-scenario="rareScreening" data-guide-focus="matrix">Open the screening matrix</button>
+<button type="button" class="btn-link" data-quiz-topic="matrix">Practice questions</button>
+<button type="button" class="btn-link" data-guide-jump="sec-predictive">How do we interpret these counts?</button>
+</div>
+
+</div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-interpretation">
+<h3 id="guide-part-interpretation">Interpreting results</h3>
+<section aria-labelledby="sec-predictive-heading" class="theory-section" id="sec-predictive" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-predictive-heading">4. Prevalence, predictive values and accuracy</h4>
+<p class="guide-question"><strong>Key question</strong>What does a positive or negative result mean when prevalence changes?</p>
+<p class="chapter-lead">PPV and NPV start with the test result: the denominator has changed.</p>
+<p class="chapter-introduction">Once a result is available, the question changes: after a positive test, how likely is the person to have the disease? After a negative test, how likely are they not to have it? Predictive values answer these questions. They combine test performance with disease frequency in the population being considered, so the same test can have very different predictive values in different settings.</p>
+<p>In the matrix example, we can calculate PPV by dividing the number of positive results with disease by the total number of positive results. <button type="button" class="btn-link" data-guide-jump="sec-matrix">See the matrix for this example</button></p>
+<p class="worked-explanation">These are unrounded expected counts; decimals do not represent observed people. Of the 19.2 positives, only 9.3 have disease: PPV = 9.3/19.2 ≈ 48.4%. Low prevalence explains why even 99% specificity generates so many false positives.</p><div class="chapter-body">
+<details class="math-details"><summary>Show the formulas</summary><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="PPV = (Sens · P) / (Sens · P + FPR · (1 − P))" class="equation" role="math"><span aria-hidden="true">PPV = <span class="math-fraction"><span>Sens · P</span><span>Sens · P + FPR · (1 − P)</span></span></span></div><div aria-label="NPV = (Spec · (1 − P)) / (Spec · (1 − P) + FNR · P)" class="equation" role="math"><span aria-hidden="true">NPV = <span class="math-fraction"><span>Spec · (1 − P)</span><span>Spec · (1 − P) + FNR · P</span></span></span></div><div aria-label="P(Disease ∣ Test−) = 1 − NPV" class="equation" role="math"><span aria-hidden="true">P(Disease ∣ Test−) = 1 − NPV</span></div><div aria-label="Accuracy = Sens·P + Spec·(1−P)" class="equation" role="math"><span aria-hidden="true">Accuracy = Sens·P + Spec·(1−P)</span></div></div></details>
+<p>For rare screening, P=1%, Sens≈93% and Spec≈99%: PPV≈48.4%, with about 9 TP and 10 FP. An always-negative test would achieve 99% accuracy but detect no cases. This is the accuracy paradox.</p>
+<h5 class="guide-subheading">“95% reliable” does not mean a 95% probability of disease</h5>
+<p><em>Reliability</em> is ambiguous: specify whether the figure refers to sensitivity, specificity or accuracy. A sensitivity of 95% means detecting 95 out of 100 people with the disease. It does not mean that 95 out of 100 positive results represent disease.</p>
+<p><strong>Example:</strong> sensitivity 95%, specificity 95%, prevalence 1%. Among 10,000 people, we would expect 100 cases, yielding 95 positives, and 9,900 people without disease, yielding 495 false positives. Only 95 of the 590 positive results represent disease: <strong>PPV = 95 / 590 ≈ 16.1%</strong>. Overall accuracy is also 95% in this example, yet disease probability after a positive result is much lower.</p></div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>In rare-disease screening, raise prevalence from 1% to 20% with the cutoff held fixed. Compare PPV and NPV.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="probability" data-demo="prevalence" type="button">Load screening and change P <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="prevalence">Practice questions</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-bayes-heading" class="theory-section" id="sec-bayes" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-bayes-heading">5. Bayes, odds and post-test probability</h4>
+<p class="guide-question"><strong>Key question</strong>How does the probability of disease change once we know the result?</p>
+<p class="chapter-lead">The result updates prior risk through odds and the likelihood ratio.</p>
+<p class="chapter-introduction">A laboratory result is interpreted in light of a prior probability. Bayes’ theorem explains how to update it with information from the test. Likelihood ratios describe how strongly each result favours the presence or absence of disease: they multiply prior odds, which are then converted back to probability. The following example shows why the same result does not imply the same risk for everyone.</p><div aria-label="The same test: sensitivity = specificity = 90%; LR+ = 9; LR− = 1/9" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>The same test: sensitivity = specificity = 90%; LR+ = 9; LR− = 1/9</caption><thead><tr><th scope="col">Prior risk</th><th scope="col">After a positive</th><th scope="col">After a negative</th></tr></thead><tbody><tr><th scope="row">5%</th><td>32.14%</td><td>0.58%</td></tr><tr><th scope="row">20%</th><td>69.23%</td><td>2.70%</td></tr><tr><th scope="row">80%</th><td>97.30%</td><td>30.77%</td></tr></tbody></table></div>
+<p>All cells are disease probabilities. At 20% prior risk, a negative leaves 2.70% risk; the corresponding NPV is 97.30%. At 80% prior risk, the same negative still leaves 30.77%.</p><div class="chapter-body">
+<details class="math-details"><summary>Show the formulas</summary><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="LR+ = (Sens) / (FPR)" class="equation" role="math"><span aria-hidden="true">LR+ = <span class="math-fraction"><span>Sens</span><span>FPR</span></span></span></div><div aria-label="LR− = (FNR) / (Spec)" class="equation" role="math"><span aria-hidden="true">LR− = <span class="math-fraction"><span>FNR</span><span>Spec</span></span></span></div><div aria-label="Odds pre = (P) / (1 − P)" class="equation" role="math"><span aria-hidden="true">Odds<sub>pre</sub> = <span class="math-fraction"><span>P</span><span>1 − P</span></span></span></div><div aria-label="Odds post = Odds pre × LR" class="equation" role="math"><span aria-hidden="true">Odds<sub>post</sub> = Odds<sub>pre</sub> × LR</span></div><div aria-label="P post = (Oddspost) / (1 + Oddspost)" class="equation" role="math"><span aria-hidden="true">P<sub>post</sub> = <span class="math-fraction"><span>Odds<sub>post</sub></span><span>1 + Odds<sub>post</sub></span></span></span></div></div></details>
+<p>With P=20% and LR+=9: prior odds=0.25; posterior odds=2.25; post-test probability=69.2%. This is the relationship shown by Fagan’s nomogram. Post-test disease probability after a negative is 1−NPV, not NPV.</p>
+<p>An LR multiplies odds, not percentages. With P=90% and LR−=0.1, residual risk is still 47.4%. Compare that risk with a validated clinical threshold. Cohort prevalence can represent prior risk for a randomly chosen person; an individual patient’s prior probability also depends on symptoms and history.</p>
+<p>The engine preserves calculated probabilities. For a zero-probability result, its predictive value is shown as “—”; an LR with positive numerator and zero denominator is shown as ∞. Values are model properties, without uncertainty intervals estimated from clinical data.</p>
+</div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>In the Bayes scenario, compare disease risk after a negative result with NPV. Repeat the comparison with an 80% prior risk.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="probability" data-demo="bayes" type="button">Reproduce the 20% example <span aria-hidden="true">↗</span></button>
+<button type="button" class="btn-link" data-quiz-topic="bayes">Practice questions</button>
+<button type="button" class="btn-link" data-guide-jump="sec-sequence">Continue with two tests</button>
+</div>
+
+</div>
+</section>
+<section aria-labelledby="sec-roc-heading" class="theory-section" id="sec-roc" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-roc-heading">6. ROC and precision–recall curves</h4>
+<p class="guide-question"><strong>Key question</strong>What can we compare across thresholds, and what changes with prevalence?</p>
+<p class="chapter-lead">Moving the cutoff changes the operating point; changing distributions changes the ROC.</p>
+<h5 class="guide-subheading">Point, curve and area</h5><ul class="concept-list"><li>A point: one cutoff, with coordinates (FPR, sensitivity).</li><li>A curve: all cutoffs for the same rule and conditional distributions.</li><li>An area: overall ranking ability under the selected polarity. It is not the proportion of correct diagnoses in a cohort.</li></ul><div class="chapter-body">
+<p>The ROC plots (FPR, Sens) across all cutoffs, including endpoints (0,0) and (1,1). AUC is the probability that a case has a more suspicious value than an independent control, according to the selected polarity.</p>
+<details class="math-details"><summary>Show the formulas</summary><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="AUC higher = Φ( (μD−μH) / (√(σD²+σH²)) )" class="equation" role="math"><span aria-hidden="true">AUC<sub>higher</sub> = Φ(<span class="math-fraction"><span>μ<sub>D</sub>−μ<sub>H</sub></span><span>√(σ<sub>D</sub><sup>2</sup>+σ<sub>H</sub><sup>2</sup>)</span></span>)</span></div><div aria-label="AUC lower = 1 − AUC higher" class="equation" role="math"><span aria-hidden="true">AUC<sub>lower</sub> = 1 − AUC<sub>higher</sub></span></div><div aria-label="J(c) = Sens(c) − FPR(c)" class="equation" role="math"><span aria-hidden="true">J(c) = Sens(c) − FPR(c)</span></div><div aria-label="Balanced accuracy = (Sens + Spec) / (2) = (J + 1) / (2)" class="equation" role="math"><span aria-hidden="true">Balanced accuracy = <span class="math-fraction"><span>Sens + Spec</span><span>2</span></span> = <span class="math-fraction"><span>J + 1</span><span>2</span></span></span></div></div></details>
+<p>J(c) is the signed vertical distance from the diagonal at the current cutoff. The button searches for an approximate maximum over [5,95], step 0.1; it does not incorporate prevalence or costs per patient. An optimum outside this interval is not searched.</p>
+<p>AUC&lt;0.5 indicates globally reversed ranking. AUC=0.5 does not prove identical distributions: with μ<sub>H</sub>=μ<sub>D</sub>=50, σ<sub>H</sub>=3 and σ<sub>D</sub>=25, the ROC crosses the diagonal and J(55)≈0.373. AUC bands describe discrimination and do not determine clinical utility.</p></div>
+<h5 class="guide-subheading">Precision–recall: what changes when cases are rare?</h5>
+<p>ROC plots sensitivity against false-positive rate. PR plots <strong>sensitivity (recall)</strong> against <strong>PPV (precision)</strong>: how many cases are found and how many positive results are true cases. Precision is not overall accuracy.</p>
+<p>At low prevalence, a small false-positive rate can generate many false alarms. High AUROC can therefore coexist with modest PPV. With fixed conditional distributions, changing prevalence preserves ROC but changes PR. The horizontal PR baseline is prevalence: expected precision without discrimination.</p>
+<p><strong>Try it:</strong> load scenario 10 and change prevalence from 1% to 20%. Compare AUROC, AUPRC and PPV. Then change only the threshold: the point moves but the areas stay fixed. AUPRC summarizes all thresholds; it does not replace performance at the chosen threshold or consideration of error costs.</p><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="Precision(c) = (P · Sensitivity(c)) / (P · Sensitivity(c) + (1 − P) · FPR(c))" class="equation" role="math"><span aria-hidden="true">Precision(c) = <span class="math-fraction"><span>P · Sensitivity(c)</span><span>P · Sensitivity(c) + (1 − P) · FPR(c)</span></span></span></div><div aria-label="AUPRC = integral from 0 to 1 of Precision(r) with respect to r." class="equation" role="math"><span aria-hidden="true">AUPRC = <span class="math-integral"><span>1</span><span>∫</span><span>0</span></span> Precision(r) dr</span></div></div>
+<p>The continuous model is numerically integrated using Simpson’s rule (4,096 intervals over ±10 case standard deviations). This is not sample average precision. PPV is not invented when no positives are predicted. PR areas from populations with different prevalences are not directly comparable as measures of discrimination.</p>
+<h5 class="guide-subheading">Binary reference, continuous score: the AI example</h5>
+<p>The simulator already compares continuous measurements against a binary reference: disease absent or present. Radiography AI may produce a score that a threshold turns into a positive or negative classification.</p>
+<p>Scenario 10 uses <strong>logit-normal distributions</strong>: Z = logit(score) is Gaussian within each class. Score = 1/(1+exp(−Z)) lies between 0 and 1 and can be asymmetric. μ and σ describe Z. This increasing transformation preserves ranking, ROC and PR curves, and counts at the equivalent threshold.</p>
+<p>This is a synthetic teaching example, not clinical validation. A score of 0.8 does not guarantee an 80% risk: calibration and validation in the target population are required. The curves show scores across individuals in each class, not a distribution of uncertainty for one radiograph.</p>
+<p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432" rel="noopener" target="_blank">Saito &amp; Rehmsmeier (2015), PLOS ONE · Precision–recall and ROC</a></p>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>Try the unequal-variance ROC. Then load the AI scenario and compare the PR curve at 1% and 20% prevalence.</p>
+<div class="guide-actions">
+<button class="demo-button" data-guide-focus="curves" data-demo="crossing" type="button">Try a ROC that crosses the diagonal <span aria-hidden="true">↗</span></button>
+<button type="button" class="demo-button" data-load-scenario="radiographyAI" data-guide-focus="curves">Open the AI scenario</button>
+<button type="button" class="btn-link" data-quiz-topic="roc">Practice questions</button>
+</div>
+
+</div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-application">
+<h3 id="guide-part-application">Applications</h3>
+<section aria-labelledby="sec-sequence-heading" class="theory-section" id="sec-sequence" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-sequence-heading">7. Sequential testing</h4>
+<p class="guide-question"><strong>Key question</strong>How much new information does a second test add?</p>
+<p class="chapter-lead">The second result updates the risk left by the first. The size of that update depends on how the errors are related.</p>
+<div class="chapter-body">
+<h5 class="guide-subheading" id="seqExample" tabindex="-1">What does a second test add?</h5>
+<p><strong>Performance and independence answer different questions.</strong></p>
+<p><strong>Performance.</strong> Out of 100 people with disease, how many test positive? Out of 100 without disease, how many test negative? Two tests with identical rates can make errors in different people.</p>
+<p><strong>Conditional independence.</strong> Imagine 100 people without the disease who had a false positive on the first test. If the second test has 95% specificity and is independent of the first within that group, we expect about 5 of those 100 to test positive again. An exact copy would give all 100 another positive. Independence must also hold among people with the disease.</p>
+<p>Continue the example in chapter 4: 1% prior risk and two tests with 95% sensitivity and specificity. <strong>If their results are conditionally independent given disease status</strong>, both among people with disease and among those without it, each positive multiplies the odds by 19.</p><div aria-label="Two positive tests example" class="table-scroll" role="region" tabindex="0"><table class="learning-table"><caption>Theoretical example: two positives with conditional independence</caption><thead><tr><th scope="col">Available information</th><th scope="col">Disease probability</th></tr></thead><tbody><tr><th scope="row">Before testing</th><td>1%</td></tr><tr><th scope="row">After the first positive</th><td>16.1%</td></tr><tr><th scope="row">After two positives</th><td>78.5%</td></tr></tbody></table></div><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="Prior odds = (0.01) / (0.99)" class="equation" role="math"><span aria-hidden="true">Prior odds = <span class="math-fraction"><span>0.01</span><span>0.99</span></span></span></div><div aria-label="LR+ = (0.95) / (1 − 0.95) = 19" class="equation" role="math"><span aria-hidden="true">LR+ = <span class="math-fraction"><span>0.95</span><span>1 − 0.95</span></span> = 19</span></div><div aria-label="Odds after two positives = ( (0.01) / (0.99) ) × 19 × 19" class="equation" role="math"><span aria-hidden="true">Odds after two positives = (<span class="math-fraction"><span>0.01</span><span>0.99</span></span>) × 19 × 19</span></div><div aria-label="P(D ∣ +,+) = (361) / (460) ≈ 78.5%" class="equation" role="math"><span aria-hidden="true">P(D ∣ +,+) = <span class="math-fraction"><span>361</span><span>460</span></span> ≈ 78.5%</span></div></div>
+<p>In this example, a positive and a negative cancel out because their likelihood ratios are reciprocals. With different test characteristics, the final risk may differ from the initial risk. If the second test <strong>always reproduces</strong> the first result, the probability after two positives stays at 16.1%.</p>
+<h5 class="guide-subheading">Partial dependence. How often do errors recur?</h5>
+<p>Imagine that of every 100 people without the disease who tested positive, 30 test positive again. The second test has <strong>70% specificity</strong> in this group. If sensitivity is 95% among people with the disease who tested positive, a second positive multiplies the odds by 0.95 ÷ 0.30 ≈ 3.17. Risk rises from 16.1% to <strong>37.8%</strong>.</p>
+<p>What if the first test was negative? Start with the residual risk (1 − NPV), about 0.053%. Suppose the second test has 80% sensitivity and 98% specificity in this group. A positive multiplies the odds by 0.80 ÷ 0.02 = 40. The final probability is <strong>2.08%</strong>.</p>
+<p><strong>How is each cell calculated?</strong> Choose the row for the first result and use the second test’s rates for that row. Let <em>s</em> denote sensitivity and <em>e</em> specificity, both expressed between 0 and 1. Multiply the odds for that row by the likelihood ratio for the second result.</p><div aria-label="Formulas" class="formula-card" tabindex="0"><div aria-label="LR+ = (s) / (1 − e)" class="equation" role="math"><span aria-hidden="true">LR+ = <span class="math-fraction"><span>s</span><span>1 − e</span></span></span></div><div aria-label="LR− = (1 − s) / (e)" class="equation" role="math"><span aria-hidden="true">LR− = <span class="math-fraction"><span>1 − s</span><span>e</span></span></span></div></div>
+<p><strong>Try it.</strong> Increase specificity after a first positive from 70% to 95%. Risk after two positives rises to 78.5%. Notice that the row for a first negative stays the same.</p>
+<p>Matching rates in both rows give conditional independence. Changing the rates can also change the overall performance of the second test. These values are hypothetical. Estimating them requires paired results and a suitable reference standard in each group. Following up only people who tested positive leaves the rates for the negative row unknown.</p>
+<p class="source-note"><a href="https://www.ncbi.nlm.nih.gov/books/NBK235178/" rel="noopener" target="_blank">The Use of Diagnostic Tests: A Probabilistic Approach · Sequential testing</a></p></div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>Load the 1% example and compare the risk after two positives under independence with the partial dependence example. Which rate accounts for the change after two positives?</p>
+<div class="guide-actions">
+<button class="btn-primary" data-sequence-example="" type="button">Load the 1% example with two 95% tests</button>
+<button class="btn-primary" data-partial-example="" type="button">Load the partial dependence example</button>
+<button type="button" class="btn-link" data-quiz-topic="sequence">Practice questions</button>
+</div>
+<p class="source-note">This replaces the settings for both tests.</p>
+</div>
+</section>
+<section aria-labelledby="sec-samples-heading" class="theory-section" id="sec-samples" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-samples-heading">8. Specimen identification</h4>
+<p class="guide-question"><strong>Key question</strong>Which error can recur even if we change the assay?</p>
+<p class="chapter-lead">Checking an assay result and checking whose material was tested address different problems.</p>
+<div class="chapter-body">
+<h5 class="guide-subheading" id="sampleIdentity" tabindex="-1">Whose specimen is it?</h5>
+<p><strong>Hypothetical example.</strong> A blood test detects a genetic variant. The laboratory uses a different method to retest the DNA from the same tube and gets the same result. What does this agreement tell us?</p>
+<details class="help-details"><summary>What have we confirmed, and what remains to be checked?</summary>
+<p>Agreement strengthens the evidence that the variant is present in the material tested. If the tube was assigned to the wrong person, both analyses can repeat the same attribution error.</p>
+<p>To investigate a possible mix-up, the team can trace the specimen from collection to reporting and compare its DNA profile with that of a reference specimen of verified origin. A discrepancy warrants further investigation.</p></details>
+<p class="source-note">A review of quality in genetic testing examines risks during specimen collection. In a multicenter trial, comparing DNA profiles helped identify mislabeled biopsies. <a href="https://doi.org/10.1136/jclinpath-2011-200519" rel="noopener" target="_blank">Ravine &amp; Suthers (2012)</a> · <a href="https://doi.org/10.1200/JCO.2010.32.1646" rel="noopener" target="_blank">Marberger et al. (2011)</a></p>
+<h5 class="guide-subheading">What does scenario 11 teach?</h5>
+<p>The probability of misidentification (ε) tells us how often someone else’s specimen is tested. If both people have the same carrier status, the classification can be correct by chance. Prevalence in the pool of substitute samples (q) may differ from prevalence in the population being tested (P).</p>
+<p>With the hypothetical settings in this example, per million people tested we expect <strong>48.36 double false positives</strong> when the same specimen is retested and <strong>1.05</strong> with independent identification. We count only noncarriers who test positive twice. Rounding in the matrix in Specimen identification mode for 1,000 people can hide these differences. That matrix covers only the first test.</p>
+<details class="math-details" id="sampleMath" tabindex="-1"><summary>How do we account for a specimen mix-up?</summary>
+<p>R is the probability that a substitute specimen tests positive. Se and Sp denote assay sensitivity and specificity. All rates are expressed between 0 and 1.</p><div class="formula-card sample-formula" tabindex="0" aria-label="Formulas"><div class="equation" role="math" aria-label="R = q × Se + (1 − q) × (1 − Sp)"><span aria-hidden="true">R = q × Se + (1 − q) × (1 − Sp)</span></div><div class="equation" role="math" aria-label="Se effective = (1 − ε) × Se + ε × R"><span aria-hidden="true">Se effective = (1 − ε) × Se + ε × R</span></div><div class="equation" role="math" aria-label="Sp effective = (1 − ε) × Sp + ε × (1 − R)"><span aria-hidden="true">Sp effective = (1 − ε) × Sp + ε × (1 − R)</span></div></div>
+<p>For a noncarrier, w = ε × q is the probability that the specimen contains the variant. F is the probability of a false positive on one test. Retesting one specimen preserves its underlying status. Independent collection draws the source again. With perfect identification on the second collection, only analytical errors remain on that test.</p><div class="formula-card sample-formula" tabindex="0" aria-label="Formulas"><div class="equation" role="math" aria-label="F = w × Se + (1 − w) × (1 − Sp)"><span aria-hidden="true">F = w × Se + (1 − w) × (1 − Sp)</span></div><div class="equation" role="math" aria-label="Same specimen · P(++ | D = 0) = w × Se² + (1 − w) × (1 − Sp)²"><span aria-hidden="true">Same specimen · P(++ | D = 0) = w × Se² + (1 − w) × (1 − Sp)²</span></div><div class="equation" role="math" aria-label="New independent sample · P(++ | D = 0) = F²"><span aria-hidden="true">New independent sample · P(++ | D = 0) = F²</span></div><div class="equation" role="math" aria-label="New verified sample · P(++ | D = 0) = F × (1 − Sp)"><span aria-hidden="true">New verified sample · P(++ | D = 0) = F × (1 − Sp)</span></div></div>
+<p>For the expected count per million, multiply the probability of two positives among noncarriers (D = 0) by 1,000,000 × (1 − P).</p>
+<p>We assume random misidentification and independent assay errors given specimen status. A persistent chart error could affect both collections. This model does not cover that mechanism or establish responsibility.</p></details>
+</div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>In scenario 11, set ε to zero and compare double false positives per million. Explain why reusing the specimen produces the larger change.</p>
+<div class="guide-actions">
+<button type="button" class="btn-primary" data-sample-example>Open the specimen identification example</button>
+<button type="button" class="btn-link" data-quiz-topic="sequence">Practice questions</button>
+<button type="button" class="btn-link" data-guide-jump="sec-clinical">Connect the result to a decision</button>
+</div>
+<p class="source-note">Only the Specimen identification settings will reset.</p>
+</div>
+</section>
+<section aria-labelledby="sec-clinical-heading" class="theory-section" id="sec-clinical" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-clinical-heading">9. Clinical interpretation of test results</h4>
+<p class="guide-question"><strong>Key question</strong>What information do we need to go from a result to a decision?</p>
+<p class="chapter-lead">A post-test probability informs a decision; context determines its threshold.</p><div class="chapter-body"><ol class="clinical-steps"><li>
+<h5 class="guide-subheading">Define the question</h5>
+<p>Which target disease and which decision should the test inform? The same biomarker can have different uses and cutoffs.</p></li><li>
+<h5 class="guide-subheading">Establish prior probability</h5>
+<p>Consider the population, symptoms and history before knowing the result. Simulator prevalence describes a cohort, not every individual patient.</p></li><li>
+<h5 class="guide-subheading">Check applicability</h5>
+<p>Review the reference standard, patient group, disease severity, timing of testing and uncertainty of estimates. Very healthy study controls may not represent real clinical practice.</p></li><li>
+<h5 class="guide-subheading">Update risk</h5>
+<p>Use the LR for the observed result. Keep NPV separate from disease probability after a negative (1 − NPV).</p></li><li>
+<h5 class="guide-subheading">Relate risk to consequences</h5>
+<p>Decisions depend on harms of missing disease, harms of false positives, and benefits and risks of available actions. A laboratory cutoff is not a treatment threshold.</p></li><li>
+<h5 class="guide-subheading">Assess what remains uncertain</h5>
+<p>Residual uncertainty may require another test or follow-up under a validated protocol. Repeating related tests does not necessarily provide independent evidence.</p></li></ol><aside class="clinical-pearl"><strong>Two different thresholds</strong>
+<p>Cutoff c turns a biomarker value into a positive or negative result. A clinical decision threshold compares post-test probability with the consequences of acting. Maximizing Youden does not define that decision.</p></aside>
+<p class="source-note">References: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4916916/" rel="noopener" target="_blank">Usher-Smith et al., BMJ 2016</a>.</p>
+<h5 class="guide-subheading" id="biopsyExample" tabindex="-1">After a positive biopsy, is another sample needed?</h5>
+<p>It depends on the question. A second opinion can be useful with existing tissue. Agreement on one person’s slides establishes neither independence nor perfect agreement across people.</p><ul class="concept-list"><li><strong>For an interpretation question,</strong> another pathologist can review the same slides and spot a missed detail. A blinded reading reduces the influence of the first report, but both readers see the same tissue.</li><li><strong>For a technical question,</strong> repeating a stain or assay on the same material can help check reproducibility. A shared preservation problem may persist.</li><li><strong>For a sampling question,</strong> rereading a slide cannot reveal an area that was never sampled. Another specimen can provide different tissue, but the lesion’s location or the collection method may still affect both results.</li></ul>
+<p>Giving a second positive the full weight of an independent test requires evidence on how the tests perform together. The clinical and pathology teams assess whether to review the material, perform additional studies or obtain another sample. The hypothetical percentages in the sequential testing chapter do not estimate biopsy performance.</p>
+</div>
+<div class="guide-practice">
+<h5 class="guide-subheading">Try it</h5>
+<p>Load the rule-out example and increase prior risk without moving the cutoff. What happens to the residual risk after a negative result? What else would you need to decide whether to investigate further?</p>
+<div class="guide-actions">
+<button type="button" class="demo-button" data-load-scenario="ruleOutDdimer" data-guide-focus="probability">Explore risk after a negative result</button>
+<button type="button" class="btn-link" data-quiz-topic="bayes">Practice questions</button>
+</div>
+
+</div>
+</section>
+</section>
+
+
+<section class="guide-part" aria-labelledby="guide-part-resources">
+<h3 id="guide-part-resources">Resources</h3>
+<section aria-labelledby="sec-references-heading" class="theory-section" id="sec-references" tabindex="-1">
+<h4 class="guide-chapter-title" id="sec-references-heading">Glossary and references</h4>
+<h5 class="guide-subheading">Glossary</h5>
+<dl class="glossary"><div><dt>μ / σ</dt><dd>Distribution mean / standard deviation.</dd></div><div><dt>Φ / density</dt><dd>Φ accumulates area up to a value. Density is the curve’s height.</dd></div><div><dt>FPR / FNR</dt><dd>False-positive rate among controls and false-negative rate among cases.</dd></div><div><dt>Odds</dt><dd>P / (1 − P): the probability of an event divided by the probability of its absence.</dd></div><div><dt>LR</dt><dd>The factor by which a result multiplies prior odds.</dd></div><div><dt>AUC / J(c)</dt><dd>AUC summarizes ranking; J(c) is the signed vertical distance from the diagonal at one cutoff.</dd></div><div><dt>Conditional independence</dt><dd>Within each group defined by the presence or absence of disease, the probability of the second result is the same regardless of the first result.</dd></div></dl>
+<h5 class="guide-subheading">References</h5>
+<p>External links require an Internet connection.</p><ul class="ref-list"><li class="ref-item"><a href="https://doi.org/10.1136/bmj.308.6943.1552" rel="noopener" target="_blank">Altman DG, Bland JM. (1994). Diagnostic tests 1: Sensitivity and specificity. BMJ.</a></li><li class="ref-item"><a href="https://doi.org/10.1136/bmj.309.6947.102" rel="noopener" target="_blank">Altman DG, Bland JM. (1994). Diagnostic tests 2: Predictive values. BMJ.</a></li><li class="ref-item"><a href="https://www.bmj.com/content/329/7458/168" rel="noopener" target="_blank">Deeks JJ, Altman DG. (2004). Diagnostic tests 4: likelihood ratios. BMJ.</a></li><li class="ref-item"><a href="https://www.bmj.com/content/353/bmj.i3139" rel="noopener" target="_blank">Usher-Smith JA, Sharp SJ, Griffin SJ. (2016). The spectrum effect in tests for risk prediction, screening, and diagnosis. BMJ.</a></li><li class="ref-item"><a href="https://doi.org/10.1056/NEJM197507312930513" rel="noopener" target="_blank">Fagan TJ. (1975). Nomogram for Bayes’s theorem. NEJM.</a></li><li class="ref-item"><a href="https://doi.org/10.1148/radiology.143.1.7063747" rel="noopener" target="_blank">Hanley JA, McNeil BJ. (1982). The meaning and use of the area under a ROC curve. Radiology.</a></li><li class="ref-item"><a href="https://doi.org/10.1002/1097-0142(1950)3:1%3C32::AID-CNCR2820030106%3E3.0.CO;2-3" rel="noopener" target="_blank">Youden WJ. (1950). Index for rating diagnostic tests. Cancer.</a></li><li class="ref-item"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm" rel="noopener" target="_blank">NIST. Normal Distribution.</a></li><li class="ref-item"><a href="https://doi.org/10.1186/s41512-024-00175-3" rel="noopener" target="_blank">A review of methods for the analysis of diagnostic tests performed in sequence.</a></li><li class="ref-item"><a href="https://doi.org/10.5858/arpa.2026-0016-CP" rel="noopener" target="_blank">Nakhleh RE et al. (2026). Interpretive diagnostic error reduction. Guideline update. Archives of Pathology &amp; Laboratory Medicine.</a></li><li class="ref-item"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5885481/" rel="noopener" target="_blank">Evaluating imaging-pathology concordance and discordance after ultrasound-guided breast biopsy.</a></li><li class="ref-item"><a href="https://doi.org/10.1136/jclinpath-2011-200519" rel="noopener" target="_blank">Ravine D, Suthers G. (2012). Quality standards and samples in genetic testing. Journal of Clinical Pathology.</a></li><li class="ref-item"><a href="https://doi.org/10.1200/JCO.2010.32.1646" rel="noopener" target="_blank">Marberger M et al. (2011). Biopsy misidentification identified by DNA profiling in a large multicenter trial. Journal of Clinical Oncology.</a></li><li class="ref-item"><a href="https://doi.org/10.1200/JCO.23.02225" rel="noopener" target="_blank">Bedrosian I et al. (2024). Germline testing in patients with breast cancer. ASCO–Society of Surgical Oncology guideline. Journal of Clinical Oncology.</a></li></ul>
+</section>
+</section>
